@@ -1,0 +1,45 @@
+# Build outputs
+bin/
+obj/
+out/
+build/
+lib/*.dll
+lib/*.pdb
+lib/*.xml
+lib/*.deps.json
+*.exe
+*.dll
+*.pdb
+
+# VL dev artifacts
+artifacts/
+deployment/output/
+
+# Visual Studio / .NET
+.vs/
+*.user
+*.suo
+*.cache
+*.nupkg
+
+# vvvv gamma
+*.vl.doc
+*.autosave
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+# Local data (keep samples only in repo)
+data/custom/*
+!data/custom/.gitkeep
+
+# Secrets
+.env
+*.env
+
+# Dev tools
+tools/TypeInspect/bin/
+tools/TypeInspect/obj/

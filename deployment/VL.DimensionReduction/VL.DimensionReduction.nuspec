@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/10/nuspec.xsd">
+  <metadata>
+    <id>VL.DimensionReduction</id>
+    <version>0.1.0-alpha</version>
+    <title>VL.DimensionReduction — PCA, t-SNE, UMAP</title>
+    <authors>kleinstkariert, QUADRATURE</authors>
+    <owners>kleinstkariert</owners>
+    <projectUrl>https://github.com/kleinstkariert/umap-tsne-gamma</projectUrl>
+    <repository type="git" url="https://github.com/kleinstkariert/umap-tsne-gamma" />
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>CSV-driven dimensionality reduction for vvvv Gamma 7.2: PCA, Barnes-Hut t-SNE, and UMAP with 2D, 3D, and 4D (XYC+hue) outputs for wealth / entity point clouds.</description>
+    <tags>VL vvvv gamma pca tsne umap embedding csv schaufler dataviz</tags>
+    <license type="expression">MIT</license>
+    <readme>docs\README.md</readme>
+    <dependencies>
+      <dependency id="VL.Core" version="2025.7.2" exclude="Build,Analyzers" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="lib\net8.0-windows\VL.DimensionReduction.dll" target="lib\net8.0-windows\" />
+    <file src="VL.DimensionReduction.vl" target="" />
+    <file src="docs\README.md" target="docs\" />
+  </files>
+</package>

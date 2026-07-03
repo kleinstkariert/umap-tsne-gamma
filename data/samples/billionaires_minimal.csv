@@ -1,0 +1,11 @@
+ID,Name,NetWorth,x,y,z,industries,connections
+0,Elon Musk,701141591413,-0.7176682,0.7269679,-0.4203704,social media/automotive/ai/energy/space/aerospace,4/395/87/1574
+1,Larry Page,268018401772,-0.7726372,0.37655112,-0.29911,internet/ai/advertising,46/2
+2,Sergey Brin,247146021469,-0.57846415,0.55257666,-0.35525104,internet/ai/advertising,46/1
+3,Jeff Bezos,232237178395,-0.7260102,0.60625494,0.3315384,e-commerce/cloud/logistics,401/266/86/69
+4,Larry Ellison,199863690578,-0.94153845,0.759288,0.645527,software/cloud,1246/1451
+5,Mark Zuckerberg,175583574715,-1.4656347,1.4484248,-0.11488092,social media/advertising/ai,346/87/1574/1783
+6,Jensen Huang,162208212643,-0.63497937,0.86095965,-0.86231935,semiconductors/hardware,3071/3186/260
+7,Michael Dell,158885670472,-0.5559886,0.43419886,-0.2520443,computer hardware/enterprise technology,50/1718
+8,Rob Walton & family,125234281820,-1.3219254,0.7526673,-0.0794012,retail/logistics,9/37/121
+9,Jim Walton & family,122934060317,-1.3605335,0.6816011,-0.26653156,retail/logistics,12/37/8/121
