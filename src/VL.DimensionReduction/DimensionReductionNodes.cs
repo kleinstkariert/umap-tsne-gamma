@@ -17,6 +17,7 @@ public sealed class CsvFeatureLoader
         string filePath,
         FeatureColumnMode columnMode,
         string namedColumns,
+        string excludeColumns,
         string labelColumn,
         char delimiter,
         bool hasHeader,
@@ -26,7 +27,7 @@ public sealed class CsvFeatureLoader
         {
             try
             {
-                featureSet = CsvFeatureParser.Load(filePath, columnMode, namedColumns, labelColumn, delimiter, hasHeader);
+                featureSet = CsvFeatureParser.Load(filePath, columnMode, namedColumns, excludeColumns, labelColumn, delimiter, hasHeader);
                 error = "";
             }
             catch (Exception ex)

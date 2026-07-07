@@ -18,12 +18,13 @@
   3. Set File Path to a CSV (default sample is relative to repo root):
        data\samples\billionaires_minimal.csv
 
-  4. Bang Reload on CsvFeatureLoader, then bang Compute on Embed3D.
+  4. Column Mode = AutoAll, Exclude Columns = x;y;z;ID
+  5. Bang Reload on CsvFeatureLoader, then bang Compute on Embed3D.
 
   5. Inspect Positions (Spread Vector3), Is Ready, Compute Error.
 
   Tips:
-    • Column Mode AutoNumeric → uses NetWorth only on Forbes minimal CSV
+    • Column Mode AutoAll → NetWorth + industries + connections tokens (exclude x;y;z;ID)
     • Method UMAP is a good default; PCA is instant sanity check
     • Wire Positions to Stride/Fuse point render for visualization
 
@@ -43,6 +44,7 @@
         <Pin Id="PinFilePath" Name="File Path" Kind="InputPin" />
         <Pin Id="PinColumnMode" Name="Column Mode" Kind="InputPin" />
         <Pin Id="PinNamedCols" Name="Named Columns" Kind="InputPin" />
+        <Pin Id="PinExcludeCols" Name="Exclude Columns" Kind="InputPin" />
         <Pin Id="PinLabelCol" Name="Label Column" Kind="InputPin" />
         <Pin Id="PinDelimiter" Name="Delimiter" Kind="InputPin" />
         <Pin Id="PinHasHeader" Name="Has Header" Kind="InputPin" />
@@ -70,6 +72,16 @@
         <Pin Id="PinMinDist" Name="Min Dist" Kind="InputPin" />
         <Pin Id="PinCompute" Name="Compute" Kind="InputPin" />
       </Node>
+      <Pad Id="PadColumnMode" Comment="Column Mode" Bounds="400,90,100,15" ShowValueBox="true" isIOBox="true" Value="AutoAll">
+        <p:TypeAnnotation LastDependency="VL.DimensionReduction.dll">
+          <Choice Kind="TypeFlag" Name="FeatureColumnMode" />
+        </p:TypeAnnotation>
+      </Pad>
+      <Pad Id="PadExcludeCols" Comment="Exclude Columns" Bounds="520,90,160,15" ShowValueBox="true" isIOBox="true" Value="x;y;z;ID">
+        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+          <Choice Kind="TypeFlag" Name="String" />
+        </p:TypeAnnotation>
+      </Pad>
       <Pad Id="PadFilePath" Comment="File Path" Bounds="400,120,280,15" ShowValueBox="true" isIOBox="true" Value="data\samples\billionaires_minimal.csv">
         <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
           <Choice Kind="TypeFlag" Name="String" />
@@ -135,6 +147,8 @@
       <Pad Id="PadFeatureDims" Comment="Feature Dims" Bounds="180,230,44,15" ShowValueBox="true" isIOBox="true" />
       <Pad Id="PadComputeError" Comment="Compute Error" Bounds="120,360,280,15" ShowValueBox="true" isIOBox="true" />
       <Pad Id="PadIsReady" Comment="Is Ready" Bounds="120,390,35,15" ShowValueBox="true" isIOBox="true" />
+      <Link Id="LnkColumnMode" Ids="PadColumnMode,PinColumnMode" />
+      <Link Id="LnkExcludeCols" Ids="PadExcludeCols,PinExcludeCols" />
       <Link Id="LnkFilePath" Ids="PadFilePath,PinFilePath" />
       <Link Id="LnkLabelCol" Ids="PadLabelCol,PinLabelCol" />
       <Link Id="LnkDelimiter" Ids="PadDelimiter,PinDelimiter" />

@@ -4,5 +4,5 @@
   <Patch Id="DimReductionPatch">
     <Canvas Id="DimReductionCanvas" DefaultCategory="DimensionReduction" CanvasType="FullCategory" />
   </Patch>
-  <PlatformDependency Id="DimReductionLibDep" Location="./lib/net8.0-windows/VL.DimensionReduction.dll" IsForward="true" />
+  <PlatformDependency Id="DimReductionLibDep" Location="./lib/net8.0-windows7.0/VL.DimensionReduction.dll" IsForward="true" />
 </Document>

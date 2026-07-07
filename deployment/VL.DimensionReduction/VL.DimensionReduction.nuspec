@@ -14,11 +14,13 @@
     <license type="expression">MIT</license>
     <readme>docs\README.md</readme>
     <dependencies>
-      <dependency id="VL.Core" version="2025.7.2" exclude="Build,Analyzers" />
+      <group targetFramework="net8.0-windows7.0">
+        <dependency id="VL.Core" version="2025.7.2" exclude="Build,Analyzers" />
+      </group>
     </dependencies>
   </metadata>
   <files>
-    <file src="lib\net8.0-windows\VL.DimensionReduction.dll" target="lib\net8.0-windows\" />
+    <file src="lib\net8.0-windows7.0\VL.DimensionReduction.dll" target="lib\net8.0-windows7.0\" />
     <file src="VL.DimensionReduction.vl" target="" />
     <file src="docs\README.md" target="docs\" />
   </files>

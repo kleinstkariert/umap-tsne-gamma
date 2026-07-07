@@ -7,14 +7,6 @@ public enum EmbeddingMethod
     UMAP,
 }
 
-public enum FeatureColumnMode
-{
-    /// <summary>Use every column that parses as a number.</summary>
-    AutoNumeric,
-    /// <summary>Semicolon-separated header names (case-insensitive).</summary>
-    NamedColumns,
-}
-
 public readonly struct FeatureSet
 {
     public FeatureSet(Spread<string> labels, Spread<float> features, int sampleCount, int featureDimensions, Spread<string> columnNames)

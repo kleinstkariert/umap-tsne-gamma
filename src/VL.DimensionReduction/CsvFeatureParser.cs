@@ -9,6 +9,7 @@ internal static class CsvFeatureParser
         string filePath,
         FeatureColumnMode columnMode,
         string namedColumns,
+        string excludeColumns,
         string labelColumn,
         char delimiter,
         bool hasHeader)
@@ -42,42 +43,126 @@ internal static class CsvFeatureParser
             throw new InvalidDataException("CSV header column count does not match data rows.");
 
         var labelIndex = ResolveLabelIndex(headers, labelColumn);
-        var featureIndices = ResolveFeatureIndices(headers, columnMode, namedColumns, labelIndex);
-        if (featureIndices.Count == 0)
-            throw new InvalidDataException("No numeric feature columns found in CSV.");
+        var excluded = ParseNameSet(excludeColumns);
+        var dataRows = rows.Skip(dataStart).ToArray();
+        var columns = ResolveColumns(headers, columnMode, namedColumns, labelIndex, excluded, dataRows);
+        if (columns.Count == 0)
+            throw new InvalidDataException("No feature columns selected from CSV.");
 
-        var sampleCount = rows.Count - dataStart;
-        var featureDimensions = featureIndices.Count;
+        var featureNames = BuildFeatureNames(columns, dataRows);
+        if (featureNames.Count == 0)
+            throw new InvalidDataException("No features could be built from the selected CSV columns.");
+
+        var sampleCount = dataRows.Length;
+        var featureDimensions = featureNames.Count;
+        var featureIndex = featureNames
+            .Select((name, index) => (name, index))
+            .ToDictionary(x => x.name, x => x.index, StringComparer.OrdinalIgnoreCase);
+
         var labels = new SpreadBuilder<string>(sampleCount);
         var features = new SpreadBuilder<float>(sampleCount * featureDimensions);
-        var columnNames = new SpreadBuilder<string>(featureDimensions);
 
-        foreach (var idx in featureIndices)
-            columnNames.Add(headers[idx]);
-
-        for (var rowIndex = dataStart; rowIndex < rows.Count; rowIndex++)
+        for (var rowIndex = 0; rowIndex < dataRows.Length; rowIndex++)
         {
-            var row = rows[rowIndex];
+            var row = dataRows[rowIndex];
             if (row.Length != columnCount)
-                throw new InvalidDataException($"Row {rowIndex + 1} has {row.Length} columns, expected {columnCount}.");
+                throw new InvalidDataException($"Row {rowIndex + dataStart + 1} has {row.Length} columns, expected {columnCount}.");
 
-            labels.Add(labelIndex >= 0 ? row[labelIndex] : $"row{rowIndex - dataStart}");
+            labels.Add(labelIndex >= 0 ? row[labelIndex] : $"row{rowIndex}");
 
-            foreach (var idx in featureIndices)
+            var rowFeatures = new float[featureDimensions];
+            foreach (var column in columns)
             {
-                if (!TryParseFloat(row[idx], out var value))
-                    throw new InvalidDataException($"Non-numeric value '{row[idx]}' in column '{headers[idx]}' at row {rowIndex + 1}.");
+                var cell = row[column.Index];
+                if (column.Kind == ColumnKind.Numeric)
+                {
+                    if (!TextFeatureEncoder.TryParseFloat(cell, out var value))
+                        throw new InvalidDataException($"Non-numeric value '{cell}' in column '{column.Header}' at row {rowIndex + dataStart + 1}.");
+
+                    rowFeatures[featureIndex[column.Header]] = value;
+                    continue;
+                }
+
+                foreach (var token in TextFeatureEncoder.Tokenize(column.Header, cell))
+                {
+                    if (featureIndex.TryGetValue(token, out var idx))
+                        rowFeatures[idx] += 1f;
+                }
+            }
+
+            foreach (var value in rowFeatures)
                 features.Add(value);
+        }
+
+        var columnNames = new SpreadBuilder<string>(featureDimensions);
+        foreach (var name in featureNames)
+            columnNames.Add(name);
+
+        return new FeatureSet(labels.ToSpread(), features.ToSpread(), sampleCount, featureDimensions, columnNames.ToSpread());
+    }
+
+    static List<string> BuildFeatureNames(List<ColumnSpec> columns, string[][] dataRows)
+    {
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var column in columns)
+        {
+            if (column.Kind == ColumnKind.Numeric)
+            {
+                if (seen.Add(column.Header))
+                    names.Add(column.Header);
+                continue;
+            }
+
+            foreach (var row in dataRows)
+            {
+                var cell = row[column.Index];
+                foreach (var token in TextFeatureEncoder.Tokenize(column.Header, cell))
+                {
+                    if (seen.Add(token))
+                        names.Add(token);
+                }
             }
         }
 
-        return new FeatureSet(labels.ToSpread(), features.ToSpread(), sampleCount, featureDimensions, columnNames.ToSpread());
+        names.Sort(StringComparer.OrdinalIgnoreCase);
+        return names;
+    }
+
+    static List<ColumnSpec> ResolveColumns(
+        string[] headers,
+        FeatureColumnMode mode,
+        string namedColumns,
+        int labelIndex,
+        HashSet<string> excluded,
+        string[][] dataRows)
+    {
+        var indices = mode switch
+        {
+            FeatureColumnMode.NamedColumns => ResolveNamedColumnIndices(headers, namedColumns),
+            FeatureColumnMode.AutoNumeric => ResolveAutoNumericIndices(headers, labelIndex),
+            _ => ResolveAutoAllIndices(headers, labelIndex, excluded),
+        };
+
+        var columns = new List<ColumnSpec>(indices.Count);
+        foreach (var index in indices)
+        {
+            var header = headers[index];
+            var cells = dataRows.Select(row => row[index]);
+            var kind = mode == FeatureColumnMode.AutoNumeric
+                ? ColumnKind.Numeric
+                : TextFeatureEncoder.InferKind(header, cells);
+            columns.Add(new ColumnSpec(index, header, kind));
+        }
+
+        return columns;
     }
 
     static int ResolveLabelIndex(string[] headers, string labelColumn)
     {
         if (string.IsNullOrWhiteSpace(labelColumn))
-            return headers.Length > 1 ? 1 : 0;
+            return FindDefaultLabelIndex(headers);
 
         for (var i = 0; i < headers.Length; i++)
         {
@@ -88,16 +173,28 @@ internal static class CsvFeatureParser
         throw new InvalidDataException($"Label column '{labelColumn}' not found in CSV header.");
     }
 
-    static List<int> ResolveFeatureIndices(string[] headers, FeatureColumnMode mode, string namedColumns, int labelIndex)
+    static int FindDefaultLabelIndex(string[] headers)
     {
-        return mode switch
+        for (var i = 0; i < headers.Length; i++)
         {
-            FeatureColumnMode.NamedColumns => ResolveNamedColumns(headers, namedColumns),
-            _ => ResolveAutoNumeric(headers, labelIndex),
-        };
+            if (headers[i].Equals("Name", StringComparison.OrdinalIgnoreCase))
+                return i;
+        }
+
+        return headers.Length > 1 ? 1 : 0;
     }
 
-    static List<int> ResolveAutoNumeric(string[] headers, int labelIndex)
+    static HashSet<string> ParseNameSet(string names)
+    {
+        if (string.IsNullOrWhiteSpace(names))
+            return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        return names
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
+    static List<int> ResolveAutoAllIndices(string[] headers, int labelIndex, HashSet<string> excluded)
     {
         var indices = new List<int>();
         for (var i = 0; i < headers.Length; i++)
@@ -105,8 +202,7 @@ internal static class CsvFeatureParser
             if (i == labelIndex)
                 continue;
 
-            var name = headers[i];
-            if (IsLikelyTextColumn(name))
+            if (excluded.Contains(headers[i]))
                 continue;
 
             indices.Add(i);
@@ -115,15 +211,29 @@ internal static class CsvFeatureParser
         return indices;
     }
 
-    static List<int> ResolveNamedColumns(string[] headers, string namedColumns)
+    static List<int> ResolveAutoNumericIndices(string[] headers, int labelIndex)
+    {
+        var indices = new List<int>();
+        for (var i = 0; i < headers.Length; i++)
+        {
+            if (i == labelIndex)
+                continue;
+
+            if (IsLikelyTextColumn(headers[i]))
+                continue;
+
+            indices.Add(i);
+        }
+
+        return indices;
+    }
+
+    static List<int> ResolveNamedColumnIndices(string[] headers, string namedColumns)
     {
         if (string.IsNullOrWhiteSpace(namedColumns))
             throw new InvalidDataException("NamedColumns mode requires a semicolon-separated column list.");
 
-        var wanted = namedColumns
-            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
+        var wanted = ParseNameSet(namedColumns);
         var indices = new List<int>();
         for (var i = 0; i < headers.Length; i++)
         {
@@ -149,19 +259,6 @@ internal static class CsvFeatureParser
             || header.Contains("url", StringComparison.OrdinalIgnoreCase)
             || header.Contains("country", StringComparison.OrdinalIgnoreCase)
             || header.Contains("residence", StringComparison.OrdinalIgnoreCase);
-    }
-
-    static bool TryParseFloat(string text, out float value)
-    {
-        text = text.Trim();
-        if (text.Length == 0)
-        {
-            value = 0f;
-            return false;
-        }
-
-        return float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
-            || float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value);
     }
 
     static string[] SplitCsvLine(string line, char delimiter)

@@ -27,7 +27,7 @@ Write-Host "Using NuGet: $nuget"
 $dll = Join-Path $root "lib\VL.DimensionReduction.dll"
 if (-not (Test-Path $dll)) { throw "Missing: $dll" }
 
-$libOut = Join-Path $pkg "lib\net8.0-windows"
+$libOut = Join-Path $pkg "lib\net8.0-windows7.0"
 New-Item -ItemType Directory -Force -Path $libOut, (Join-Path $pkg "docs") | Out-Null
 
 Copy-Item -Force $dll (Join-Path $libOut "VL.DimensionReduction.dll")
