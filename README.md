@@ -118,49 +118,69 @@ Best while editing C# in this repo.
    `lib\VL.DimensionReduction.dll`.
 4. Nodes appear under category **DimensionReduction**.
 
-### Option B — Local folder as NuGet source (package layout, no publish)
+### Option B — Install into Gamma `nugets` folder (your usual workflow)
 
-Best for testing the package layout before pushing to nuget.org.
+Gamma 7.2 has **no “NuGet” page under Settings**. Packages live here:
 
-#### Step 1 — Build the package (from repo root)
+```
+C:\Users\sebas\AppData\Local\vvvv\gamma\nugets
+```
+
+Each installed package is a folder like `VL.DimensionReduction.0.1.0-alpha\` containing `VL.DimensionReduction.vl` + `lib\…\VL.DimensionReduction.dll`.
+
+#### One command (build + pack + install) — recommended
+
+From repo root:
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install_gamma_nuget.ps1
+```
+
+This is already done on your machine (Jul 10, 2026). Re-run after C# changes.
+
+#### Manual steps (same result)
+
+```powershell
+# 1) build + create .nupkg
 powershell -ExecutionPolicy Bypass -File .\scripts\pack_vl_dimred.ps1
+
+# 2) install into Gamma nugets folder
+& "C:\Program Files\vvvv\vvvv_gamma_7.2-win-x64\tools\NuGet.exe" install VL.DimensionReduction `
+  -Version 0.1.0-alpha `
+  -Source "C:\Users\sebas\Nextcloud\_QUADRATURE\01_PROJECTS\01_Current\2026_Schaufler\_Dev\Umap_TSNE_Gamma\deployment\output" `
+  -OutputDirectory "$env:LOCALAPPDATA\vvvv\gamma\nugets" `
+  -PreRelease -DependencyVersion Ignore
 ```
 
-Expected output ends with:
+`-DependencyVersion Ignore` is required — otherwise NuGet tries to resolve VL.Core transitive deps and fails.
 
-```
-Successfully created package '...\deployment\output\VL.DimensionReduction.0.1.0-alpha.nupkg'.
-```
+#### Alternative: install from Gamma’s built-in commandline
 
-This script:
+1. In Gamma: **Help → Commandline** (opens a shell with `nuget` on PATH).
+2. Run:
 
-1. Builds `lib\VL.DimensionReduction.dll`
-2. Copies it to `deployment\VL.DimensionReduction\lib\net8.0-windows7.0\`
-3. Creates the `.nupkg` in `deployment\output\`
+   ```
+   nuget install VL.DimensionReduction -Version 0.1.0-alpha -Source "C:\Users\sebas\Nextcloud\_QUADRATURE\01_PROJECTS\01_Current\2026_Schaufler\_Dev\Umap_TSNE_Gamma\deployment\output" -PreRelease -DependencyVersion Ignore
+   ```
 
-> **NU1012 fix:** NuGet requires the Windows TFM `net8.0-windows7.0` (with platform version), not bare `net8.0-windows`. The repo is configured accordingly.
+   (Gamma’s commandline installs into `AppData\Local\vvvv\gamma\nugets` by default.)
 
-#### Step 2 — Add folder as Gamma package source
+#### Verify install
 
-1. Open **vvvv Gamma 7.2**.
-2. **Settings** (gear) → **NuGet** → **Package sources** → **+**
-3. Fill in:
-   - **Name:** `Umap_TSNE_Gamma local`
-   - **Source:**  
-     `C:\Users\sebas\Nextcloud\_QUADRATURE\01_PROJECTS\01_Current\2026_Schaufler\_Dev\Umap_TSNE_Gamma\deployment\VL.DimensionReduction`  
-     (must be the folder containing `VL.DimensionReduction.nuspec` and `VL.DimensionReduction.vl`)
-4. Save / OK.
+- **Help → Show installed** — opens Explorer at the nugets folder.
+- You should see `VL.DimensionReduction.0.1.0-alpha\lib\net8.0-windows7.0\VL.DimensionReduction.dll`.
 
-#### Step 3 — Install in your patch
+#### Add package to your patch (in Gamma UI)
 
-1. Open or create a `.vl` document.
-2. **Dependencies** → **NuGet** → refresh if needed.
-3. Search **VL.DimensionReduction** → **Install**.
-4. Nodes appear under **DimensionReduction**.
+Installing only makes the package **available**. You still attach it per document:
 
-After changing C# code, re-run the pack script and restart Gamma (or reload dependencies) to pick up the new DLL.
+1. Open your `.vl` patch (e.g. `gamma\tests\Embed3D_CsvTest.vl`).
+2. Menu bar: **Dependencies → Nugets → VL.DimensionReduction** (tick it on).
+3. Nodes appear under category **DimensionReduction**.
+
+There is no “search NuGet.org” UI for local packages — local install via commandline (above) is the intended path. See [Gray Book — Managing NuGets](https://thegraybook.vvvv.org/reference/hde/managing-nugets.html).
+
+Restart Gamma if the package was installed while Gamma was already open.
 
 ### Option C — Published NuGet (team / production)
 
@@ -173,15 +193,11 @@ After `nuget push` to nuget.org ([Gray Book — Publishing](https://thegraybook.
 
 ## Run the test patch
 
-1. Complete **Option A** or **Option B** above.
-2. Open `gamma\tests\Embed3D_CsvTest.vl`.
-3. Set **File Path** to `data\samples\billionaires_minimal.csv`.
-4. **Column Mode** → `AutoAll` (default in test patch).
-5. **Exclude Columns** → `x;y;z;ID` (skip existing layout / row id).
-6. Bang **Reload CSV**.
-7. **Method** → `UMAP` (or `PCA` for a quick sanity check).
-8. Bang **Compute**.
-9. **Is Ready** = true, **Sample Count** = 10, **Feature Dims** > 1 (includes industries + connections tokens).
+1. Package is installed in `%LOCALAPPDATA%\vvvv\gamma\nugets\VL.DimensionReduction.0.1.0-alpha\` (or run `install_gamma_nuget.ps1`).
+2. Open Gamma, open `gamma\tests\Embed3D_CsvTest.vl`.
+3. **Dependencies → Nugets → VL.DimensionReduction** (enable).
+4. Set **File Path** to `data\samples\billionaires_minimal.csv`.
+5. Bang **Reload CSV**, then bang **Compute**.
 
 Wire **Positions** to Stride/Fuse for visualization.
 
@@ -269,14 +285,9 @@ Use this when a column should not influence the layout (existing positions, URLs
 ## Build & pack commands (from repo root)
 
 ```powershell
-.\scripts\build_deploy.ps1          # dev DLL → lib\
-.\scripts\pack_vl_dimred.ps1        # NuGet → deployment\output\
-```
-
-If ExecutionPolicy blocks you, prefix with:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\<script>.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\install_gamma_nuget.ps1   # build + pack + install to Gamma
+powershell -ExecutionPolicy Bypass -File .\scripts\build_deploy.ps1            # dev DLL only → lib\
+powershell -ExecutionPolicy Bypass -File .\scripts\pack_vl_dimred.ps1          # .nupkg only
 ```
 
 ---
