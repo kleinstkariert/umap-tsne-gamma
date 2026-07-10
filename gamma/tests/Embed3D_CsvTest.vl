@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="DimRedCsvEmbedTest" LanguageVersion="2025.7.2" Version="0.128">
   <NugetDependency Id="CoreLib" Location="VL.CoreLib" Version="2025.7.2" />
-  <PlatformDependency Id="DimRedDll" Location="../../lib/VL.DimensionReduction.dll" IsForward="true" />
+  <PlatformDependency Id="DimRedDll" Location="../../lib/VL.DimensionReduction.dll" />
   <Patch Id="EmbedCsvTestPatch">
     <Canvas Id="MainCanvas" DefaultCategory="Main" CanvasType="FullCategory">
       <!--
