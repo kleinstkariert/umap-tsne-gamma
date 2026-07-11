@@ -1,174 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="DimRedCsvEmbedTest" LanguageVersion="2025.7.2" Version="0.128">
-  <NugetDependency Id="CoreLib" Location="VL.CoreLib" Version="2025.7.2" />
-  <PlatformDependency Id="DimRedDll" Location="../../lib/VL.DimensionReduction.dll" />
-  <Patch Id="EmbedCsvTestPatch">
-    <Canvas Id="MainCanvas" DefaultCategory="Main" CanvasType="FullCategory">
-      <!--
+<Document xmlns:p="property" xmlns:r="reflection" Id="CcSGD2nFjBzOEwnycZXDQP" LanguageVersion="2025.7.2" Version="0.128">
+  <NugetDependency Id="OLC6N676ENuMv87XN8XceD" Location="VL.CoreLib" Version="2025.7.2" />
+  <Patch Id="PSnL91I4GNpPxQi4MyYPXQ">
+    <Canvas Id="F21gvqx6C74P5AbsmD2EBw" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
 
-  TEST — CSV → Embed3D (UMAP / t-SNE / PCA)
-  ==========================================
-
-  1. Build DLL first (quit Gamma):
-       scripts\build_deploy.ps1
-
-  2. Open this patch. If nodes are red, add file reference:
-       Dependencies → Files → ..\..\lib\VL.DimensionReduction.dll
-
-  3. Set File Path to a CSV (default sample is relative to repo root):
-       data\samples\billionaires_minimal.csv
-
-  4. Column Mode = AutoAll, Exclude Columns = x;y;z;ID
-  5. Bang Reload on CsvFeatureLoader, then bang Compute on Embed3D.
-
-  5. Inspect Positions (Spread Vector3), Is Ready, Compute Error.
-
-  Tips:
-    • Column Mode AutoAll → NetWorth + industries + connections tokens (exclude x;y;z;ID)
-    • Method UMAP is a good default; PCA is instant sanity check
-    • Wire Positions to Stride/Fuse point render for visualization
+    ************************ Application ************************
 
 -->
-      <Node Bounds="120,120,200,19" Id="NodeCsvLoader">
-        <p:NodeReference LastCategoryFullName="DimensionReduction" LastDependency="VL.DimensionReduction.dll">
-          <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-          <Choice Kind="ProcessAppFlag" Name="CsvFeatureLoader" />
-        </p:NodeReference>
-        <Pin Id="PinCsvCtx" Name="Node Context" Kind="InputPin" IsHidden="true" />
-        <Pin Id="PinLabels" Name="Labels" Kind="OutputPin" />
-        <Pin Id="PinFeatures" Name="Features" Kind="OutputPin" />
-        <Pin Id="PinSampleCount" Name="Sample Count" Kind="OutputPin" />
-        <Pin Id="PinFeatureDims" Name="Feature Dimensions" Kind="OutputPin" />
-        <Pin Id="PinColNames" Name="Column Names" Kind="OutputPin" />
-        <Pin Id="PinLoadError" Name="Load Error" Kind="OutputPin" />
-        <Pin Id="PinFilePath" Name="File Path" Kind="InputPin" />
-        <Pin Id="PinColumnMode" Name="Column Mode" Kind="InputPin" />
-        <Pin Id="PinNamedCols" Name="Named Columns" Kind="InputPin" />
-        <Pin Id="PinExcludeCols" Name="Exclude Columns" Kind="InputPin" />
-        <Pin Id="PinLabelCol" Name="Label Column" Kind="InputPin" />
-        <Pin Id="PinDelimiter" Name="Delimiter" Kind="InputPin" />
-        <Pin Id="PinHasHeader" Name="Has Header" Kind="InputPin" />
-        <Pin Id="PinReload" Name="Reload" Kind="InputPin" />
-      </Node>
-      <Node Bounds="120,280,200,19" Id="NodeEmbed3D">
-        <p:NodeReference LastCategoryFullName="DimensionReduction" LastDependency="VL.DimensionReduction.dll">
-          <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-          <Choice Kind="ProcessAppFlag" Name="Embed3D" />
-        </p:NodeReference>
-        <Pin Id="PinEmbCtx" Name="Node Context" Kind="InputPin" IsHidden="true" />
-        <Pin Id="PinPositions" Name="Positions" Kind="OutputPin" />
-        <Pin Id="PinComputeError" Name="Compute Error" Kind="OutputPin" />
-        <Pin Id="PinIsReady" Name="Is Ready" Kind="OutputPin" />
-        <Pin Id="PinEmbFeatures" Name="Features" Kind="InputPin" />
-        <Pin Id="PinEmbSampleCount" Name="Sample Count" Kind="InputPin" />
-        <Pin Id="PinEmbFeatureDims" Name="Feature Dimensions" Kind="InputPin" />
-        <Pin Id="PinMethod" Name="Method" Kind="InputPin" />
-        <Pin Id="PinStandardize" Name="Standardize" Kind="InputPin" />
-        <Pin Id="PinNormalize" Name="Normalize Output" Kind="InputPin" />
-        <Pin Id="PinSeed" Name="Seed" Kind="InputPin" />
-        <Pin Id="PinPerplexity" Name="Perplexity" Kind="InputPin" />
-        <Pin Id="PinMaxIter" Name="Max Iterations" Kind="InputPin" />
-        <Pin Id="PinNeighbors" Name="Neighbors" Kind="InputPin" />
-        <Pin Id="PinMinDist" Name="Min Dist" Kind="InputPin" />
-        <Pin Id="PinCompute" Name="Compute" Kind="InputPin" />
-      </Node>
-      <Pad Id="PadColumnMode" Comment="Column Mode" Bounds="400,90,100,15" ShowValueBox="true" isIOBox="true" Value="AutoAll">
-        <p:TypeAnnotation LastDependency="VL.DimensionReduction.dll">
-          <Choice Kind="TypeFlag" Name="FeatureColumnMode" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadExcludeCols" Comment="Exclude Columns" Bounds="520,90,160,15" ShowValueBox="true" isIOBox="true" Value="x;y;z;ID">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="String" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadFilePath" Comment="File Path" Bounds="400,120,280,15" ShowValueBox="true" isIOBox="true" Value="data\samples\billionaires_minimal.csv">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="String" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadLabelCol" Comment="Label Column" Bounds="400,150,120,15" ShowValueBox="true" isIOBox="true" Value="Name">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="String" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadDelimiter" Comment="Delimiter" Bounds="400,180,35,15" ShowValueBox="true" isIOBox="true" Value=",">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="Char" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadHasHeader" Comment="Has Header" Bounds="400,210,35,15" ShowValueBox="true" isIOBox="true" Value="true">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadReload" Comment="Reload CSV" Bounds="400,240,35,35" ShowValueBox="true" isIOBox="true" Value="false">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadMethod" Comment="Method (PCA/TSNE/UMAP)" Bounds="400,300,100,15" ShowValueBox="true" isIOBox="true" Value="UMAP">
-        <p:TypeAnnotation LastDependency="VL.DimensionReduction.dll">
-          <Choice Kind="TypeFlag" Name="EmbeddingMethod" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadStandardize" Comment="Standardize" Bounds="400,330,35,15" ShowValueBox="true" isIOBox="true" Value="true">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadNormalize" Comment="Normalize Output" Bounds="400,360,35,15" ShowValueBox="true" isIOBox="true" Value="true">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadSeed" Comment="Seed" Bounds="400,390,35,15" ShowValueBox="true" isIOBox="true" Value="42">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="Integer32" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadPerplexity" Comment="Perplexity (t-SNE)" Bounds="400,420,35,15" ShowValueBox="true" isIOBox="true" Value="30">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="Float32" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadNeighbors" Comment="Neighbors (UMAP)" Bounds="400,450,35,15" ShowValueBox="true" isIOBox="true" Value="15">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="TypeFlag" Name="Integer32" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadCompute" Comment="Compute" Bounds="400,480,35,35" ShowValueBox="true" isIOBox="true" Value="false">
-        <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-          <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
-        </p:TypeAnnotation>
-      </Pad>
-      <Pad Id="PadLoadError" Comment="Load Error" Bounds="120,200,280,15" ShowValueBox="true" isIOBox="true" />
-      <Pad Id="PadSampleCount" Comment="Sample Count" Bounds="120,230,44,15" ShowValueBox="true" isIOBox="true" />
-      <Pad Id="PadFeatureDims" Comment="Feature Dims" Bounds="180,230,44,15" ShowValueBox="true" isIOBox="true" />
-      <Pad Id="PadComputeError" Comment="Compute Error" Bounds="120,360,280,15" ShowValueBox="true" isIOBox="true" />
-      <Pad Id="PadIsReady" Comment="Is Ready" Bounds="120,390,35,15" ShowValueBox="true" isIOBox="true" />
-      <Link Id="LnkColumnMode" Ids="PadColumnMode,PinColumnMode" />
-      <Link Id="LnkExcludeCols" Ids="PadExcludeCols,PinExcludeCols" />
-      <Link Id="LnkFilePath" Ids="PadFilePath,PinFilePath" />
-      <Link Id="LnkLabelCol" Ids="PadLabelCol,PinLabelCol" />
-      <Link Id="LnkDelimiter" Ids="PadDelimiter,PinDelimiter" />
-      <Link Id="LnkHasHeader" Ids="PadHasHeader,PinHasHeader" />
-      <Link Id="LnkReload" Ids="PadReload,PinReload" />
-      <Link Id="LnkFeatures" Ids="PinFeatures,PinEmbFeatures" />
-      <Link Id="LnkSampleCount" Ids="PinSampleCount,PinEmbSampleCount" />
-      <Link Id="LnkFeatureDims" Ids="PinFeatureDims,PinEmbFeatureDims" />
-      <Link Id="LnkMethod" Ids="PadMethod,PinMethod" />
-      <Link Id="LnkStandardize" Ids="PadStandardize,PinStandardize" />
-      <Link Id="LnkNormalize" Ids="PadNormalize,PinNormalize" />
-      <Link Id="LnkSeed" Ids="PadSeed,PinSeed" />
-      <Link Id="LnkPerplexity" Ids="PadPerplexity,PinPerplexity" />
-      <Link Id="LnkNeighbors" Ids="PadNeighbors,PinNeighbors" />
-      <Link Id="LnkCompute" Ids="PadCompute,PinCompute" />
-      <Link Id="LnkLoadErrorOut" Ids="PinLoadError,PadLoadError" />
-      <Link Id="LnkSampleCountOut" Ids="PinSampleCount,PadSampleCount" />
-      <Link Id="LnkFeatureDimsOut" Ids="PinFeatureDims,PadFeatureDims" />
-      <Link Id="LnkComputeErrorOut" Ids="PinComputeError,PadComputeError" />
-      <Link Id="LnkIsReadyOut" Ids="PinIsReady,PadIsReady" />
-    </Canvas>
+    <Node Name="Application" Bounds="100,100" Id="CwrSlLaquicLrfUv7zTYmt">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="KO53EgcVrdCN7QDX5Q23xG">
+        <Canvas Id="DJtY9UMtOD5QASuGHlGe9m" CanvasType="Group">
+          <Node Bounds="120,120,200,19" Id="NodeCsvLoader">
+            <p:NodeReference LastCategoryFullName="DimensionReduction" LastDependency="VL.DimensionReduction.dll">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="CsvFeatureLoader" />
+            </p:NodeReference>
+            <Pin Id="PinFeatures" Name="Features" Kind="OutputPin" />
+            <Pin Id="PinRowCount" Name="Row Count" Kind="OutputPin" />
+            <Pin Id="PinColumnCount" Name="Column Count" Kind="OutputPin" />
+            <Pin Id="PinLabels" Name="Labels" Kind="OutputPin" />
+            <Pin Id="PinLoadError" Name="Load Error" Kind="OutputPin" />
+            <Pin Id="PinFilePath" Name="File Path" Kind="InputPin" />
+            <Pin Id="PinHasHeader" Name="Has Header" Kind="InputPin" />
+            <Pin Id="PinReload" Name="Reload" Kind="InputPin" />
+          </Node>
+          <Node Bounds="120,280,200,19" Id="NodeReducer">
+            <p:NodeReference LastCategoryFullName="DimensionReduction" LastDependency="VL.DimensionReduction.dll">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="DimensionReducer" />
+            </p:NodeReference>
+            <Pin Id="PinPositions2D" Name="Positions 2D" Kind="OutputPin" />
+            <Pin Id="PinPositions3D" Name="Positions 3D" Kind="OutputPin" />
+            <Pin Id="PinPositions4D" Name="Positions 4D" Kind="OutputPin" />
+            <Pin Id="PinColors" Name="Colors" Kind="OutputPin" />
+            <Pin Id="PinComputeError" Name="Compute Error" Kind="OutputPin" />
+            <Pin Id="PinIsReady" Name="Is Ready" Kind="OutputPin" />
+            <Pin Id="PinEmbFeatures" Name="Features" Kind="InputPin" />
+            <Pin Id="PinEmbRowCount" Name="Row Count" Kind="InputPin" />
+            <Pin Id="PinEmbColumnCount" Name="Column Count" Kind="InputPin" />
+            <Pin Id="PinMethod" Name="Method" Kind="InputPin" />
+            <Pin Id="PinOutputDims" Name="Output Dimensions" Kind="InputPin" />
+            <Pin Id="PinCompute" Name="Compute" Kind="InputPin" />
+          </Node>
+          <Pad Id="PadFilePath" Comment="CSV Path" Bounds="400,120,320,15" ShowValueBox="true" isIOBox="true" Value="..\..\data\samples\billionaires_minimal.csv">
+            <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Path" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PadHasHeader" Comment="Has Header" Bounds="400,150,35,15" ShowValueBox="true" isIOBox="true" Value="true">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PadReload" Comment="Reload CSV" Bounds="400,180,35,35" ShowValueBox="true" isIOBox="true" Value="false">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="PadMethod" Comment="Method" Bounds="400,300,100,15" ShowValueBox="true" isIOBox="true" Value="UMAP">
+            <p:TypeAnnotation LastDependency="VL.DimensionReduction.dll">
+              <Choice Kind="TypeFlag" Name="EmbeddingMethod" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PadOutputDims" Comment="Output Dimensions (2-4)" Bounds="400,330,35,15" ShowValueBox="true" isIOBox="true" Value="3">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Integer32" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PadCompute" Comment="Compute" Bounds="400,360,35,35" ShowValueBox="true" isIOBox="true" Value="false">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="PadLoadError" Comment="Load Error" Bounds="120,200,320,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadRowCount" Comment="Row Count" Bounds="120,230,44,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadColumnCount" Comment="Column Count" Bounds="180,230,44,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadComputeError" Comment="Compute Error" Bounds="120,360,320,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadIsReady" Comment="Is Ready" Bounds="120,390,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadPositions3D" Comment="Positions 3D" Bounds="120,420,108,95" ShowValueBox="true" isIOBox="true" />
+        </Canvas>
+        <Patch Id="POOWzsh50gsMYrazax7G3J" Name="Create" />
+        <Patch Id="F8WpROsc9nCN7PZu4QqILV" Name="Update" />
+        <ProcessDefinition Id="CQEQOTLKTOWNzUGBelA5xa">
+          <Fragment Id="AuRpHYuzV7oLfVq2KIoJaW" Patch="POOWzsh50gsMYrazax7G3J" Enabled="true" />
+          <Fragment Id="LgUvLVIbjnEPcLwJDrQIWN" Patch="F8WpROsc9nCN7PZu4QqILV" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="LnkFilePath" Ids="PadFilePath,PinFilePath" />
+        <Link Id="LnkHasHeader" Ids="PadHasHeader,PinHasHeader" />
+        <Link Id="LnkReload" Ids="PadReload,PinReload" />
+        <Link Id="LnkFeatures" Ids="PinFeatures,PinEmbFeatures" />
+        <Link Id="LnkRowCount" Ids="PinRowCount,PinEmbRowCount" />
+        <Link Id="LnkColumnCount" Ids="PinColumnCount,PinEmbColumnCount" />
+        <Link Id="LnkMethod" Ids="PadMethod,PinMethod" />
+        <Link Id="LnkOutputDims" Ids="PadOutputDims,PinOutputDims" />
+        <Link Id="LnkCompute" Ids="PadCompute,PinCompute" />
+        <Link Id="LnkLoadErrorOut" Ids="PinLoadError,PadLoadError" />
+        <Link Id="LnkRowCountOut" Ids="PinRowCount,PadRowCount" />
+        <Link Id="LnkColumnCountOut" Ids="PinColumnCount,PadColumnCount" />
+        <Link Id="LnkComputeErrorOut" Ids="PinComputeError,PadComputeError" />
+        <Link Id="LnkIsReadyOut" Ids="PinIsReady,PadIsReady" />
+        <Link Id="LnkPositions3DOut" Ids="PinPositions3D,PadPositions3D" />
+      </Patch>
+    </Node>
   </Patch>
+  <PlatformDependency Id="Gc6mxgbPMXHLIAWBLxTbWk" Location="../../lib/VL.DimensionReduction.dll" />
 </Document>

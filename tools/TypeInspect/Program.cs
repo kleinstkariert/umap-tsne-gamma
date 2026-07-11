@@ -1,9 +1,9 @@
-var umapAsm = System.Reflection.Assembly.LoadFrom(
-    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-        ".nuget", "packages", "umap", "1.0.62830", "lib", "net8.0", "UMAP.dll"));
+using System.Reflection;
 
-var iface = umapAsm.GetType("UMAP.IProvideRandomValues")!;
-foreach (var method in iface.GetMethods())
-    Console.WriteLine(method.ToString());
-foreach (var prop in iface.GetProperties())
-    Console.WriteLine("prop: " + prop);
+var coreDll = Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+    ".nuget", "packages", "vl.core", "2025.7.2", "lib", "net8.0", "VL.Core.dll");
+
+var asm = Assembly.LoadFrom(coreDll);
+foreach (var type in asm.GetTypes().Where(t => t.Name.Contains("Path", StringComparison.OrdinalIgnoreCase)))
+    Console.WriteLine(type.FullName);

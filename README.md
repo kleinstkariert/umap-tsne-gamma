@@ -12,16 +12,9 @@ Load heterogeneous CSV tables (Forbes billionaires, companies, ETFs, …), turn 
 | **t-SNE** | Accord.MachineLearning (Barnes–Hut) | Non-linear layout; perplexity pin |
 | **UMAP** | [UMAP](https://www.nuget.org/packages/UMAP) (C#) | Good for mixed entity point clouds |
 
-Output nodes:
+Output: one **`DimensionReducer`** node (2D / 3D / 4D + colors in one pass).
 
-| Node | Output |
-|------|--------|
-| `Embed2D` | `Spread<Vector2>` |
-| `Embed3D` | `Spread<Vector3>` |
-| `Embed4D` | `Spread<Vector4>` (XYC + W) and `Spread<Color4>` hue from 4th component |
-| `DimensionReducer` | All of the above in one compute pass |
-
-Supporting node: `CsvFeatureLoader` — parses CSV into flat feature spreads.
+Optional helper: **`CsvFeatureLoader`** — CSV → flat feature spread (or feed your own spreads into `DimensionReducer`).
 
 ---
 
@@ -155,21 +148,21 @@ Wire **Positions** to Stride/Fuse for visualization.
 ## Example wiring
 
 ```
-[CsvFeatureLoader]
-  File Path → your.csv
-  Column Mode → AutoAll
-  Exclude Columns → x;y;z;ID
-  Label Column → Name
+[CsvFeatureLoader]  (optional — or build features yourself)
+  File Path → IO Path pad (not String)
+  Has Header → true
   Reload → bang once
+  → Features, Row Count, Column Count
 
-[Embed3D]
-  Features / Sample Count / Feature Dimensions ← loader
+[DimensionReducer]
+  Features / Row Count / Column Count ← loader (or your spreads)
   Method → UMAP | TSNE | PCA
-  Standardize → true
-  Normalize Output → true
+  Output Dimensions → 2 | 3 | 4
   Compute → bang
-  Positions → Fuse / Stride point render
+  Positions 3D → Fuse / Stride point render
 ```
+
+Advanced options (standardize, perplexity, neighbors, seed, …) use sensible defaults inside the node.
 
 ---
 
@@ -206,29 +199,33 @@ Use this when a column should not influence the layout (existing positions, URLs
 
 ## Pins (`CsvFeatureLoader`)
 
+| Pin | Type | Default | Meaning |
+|-----|------|---------|---------|
+| File Path | **Path** | — | CSV file (use IO Path pad, not String) |
+| Has Header | bool | true | First row is header |
+| Reload | bang | — | Load / reload file |
+
+Outputs: `Features`, `Row Count`, `Column Count`, `Labels`, `Load Error`.
+
+Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default.
+
+## Pins (`DimensionReducer`)
+
 | Pin | Default | Meaning |
 |-----|---------|---------|
-| Column Mode | AutoAll | AutoAll / AutoNumeric / NamedColumns |
-| Exclude Columns | (empty) | Semicolon-separated headers to skip |
-| Named Columns | (empty) | For NamedColumns mode only |
-| Label Column | Name | Shown in labels spread, not embedded |
-| Delimiter | `,` | CSV separator |
-| Has Header | true | First row is header |
-| Reload | bang | Load / reload file |
+| Features | — | Flat spread (`rowCount × columnCount` floats) |
+| Row Count | — | Number of CSV rows / samples |
+| Column Count | — | Features per row |
+| Method | UMAP | PCA / TSNE / UMAP |
+| Output Dimensions | 3 | 2, 3, or 4 |
+| Compute | bang | Run embedding |
 
-## Pins (embedding nodes)
+Outputs: `Positions 2D`, `Positions 3D`, `Positions 4D`, `Colors`, `Compute Error`, `Is Ready`.
+
+---
 
 | Pin | Default | Meaning |
 |-----|---------|---------|
-| Method | PCA | PCA / TSNE / UMAP |
-| Standardize | true | Z-score features before embedding |
-| Normalize Output | true | Map each output axis to 0…1 |
-| Seed | 0 | UMAP random seed |
-| Perplexity | 30 | t-SNE perplexity |
-| Max Iterations | 0 | UMAP epochs (0 = library default) |
-| Neighbors | 15 | UMAP nearest neighbors |
-| Compute | bang | Re-run embedding |
-
 ---
 
 ## Build & pack commands (from repo root)

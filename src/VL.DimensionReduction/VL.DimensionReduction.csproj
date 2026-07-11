@@ -20,6 +20,7 @@
     <Using Include="VL.Core" />
     <Using Include="VL.Core.Import" />
     <Using Include="VL.Lib.Collections" />
+    <Using Include="VL.Lib.IO" />
     <Using Include="Stride.Core.Mathematics" />
   </ItemGroup>
 </Project>
