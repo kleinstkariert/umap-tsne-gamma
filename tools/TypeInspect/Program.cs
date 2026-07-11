@@ -1,9 +1,21 @@
-using System.Reflection;
+using VL.DimensionReduction;
 
-var coreDll = Path.Combine(
-    Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-    ".nuget", "packages", "vl.core", "2025.7.2", "lib", "net8.0", "VL.Core.dll");
+var csv = args.Length > 0
+    ? args[0]
+    : Path.Combine(
+        AppContext.BaseDirectory, "..", "..", "..", "..",
+        "data", "custom", "forbes_billionaires_JOINED_connections_industries_full.csv");
 
-var asm = Assembly.LoadFrom(coreDll);
-foreach (var type in asm.GetTypes().Where(t => t.Name.Contains("Path", StringComparison.OrdinalIgnoreCase)))
-    Console.WriteLine(type.FullName);
+csv = Path.GetFullPath(csv);
+Console.WriteLine($"Loading: {csv}");
+
+try
+{
+    var set = CsvFeatureParser.Load(csv, FeatureColumnMode.AutoAll, "", "x;y;z;ID", "Name", ',', true);
+    Console.WriteLine($"OK: rows={set.SampleCount}, features={set.FeatureDimensions}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"FAIL: {ex.Message}");
+    Environment.Exit(1);
+}

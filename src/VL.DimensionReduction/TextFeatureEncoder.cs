@@ -52,6 +52,14 @@ internal static class TextFeatureEncoder
         }
     }
 
+    public static float ParseFloatOrZero(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return 0f;
+
+        return TryParseFloat(text, out var value) ? value : 0f;
+    }
+
     public static bool TryParseFloat(string text, out float value)
     {
         text = text.Trim();

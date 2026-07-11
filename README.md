@@ -209,7 +209,7 @@ Use this when a column should not influence the layout (existing positions, URLs
 
 Outputs: `Features`, `Row Count`, `Column Count`, `Labels`, `Load Error`.
 
-Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default.
+Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default. Empty or unparseable numeric cells are treated as **0** (missing-value imputation). Short rows are padded with empty cells.
 
 ## Pins (`DimensionReducer`)
 

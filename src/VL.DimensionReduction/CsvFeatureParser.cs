@@ -64,9 +64,7 @@ internal static class CsvFeatureParser
 
         for (var rowIndex = 0; rowIndex < dataRows.Length; rowIndex++)
         {
-            var row = dataRows[rowIndex];
-            if (row.Length != columnCount)
-                throw new InvalidDataException($"Row {rowIndex + dataStart + 1} has {row.Length} columns, expected {columnCount}.");
+            var row = NormalizeRow(dataRows[rowIndex], columnCount);
 
             labels.Add(labelIndex >= 0 ? row[labelIndex] : $"row{rowIndex}");
 
@@ -76,10 +74,7 @@ internal static class CsvFeatureParser
                 var cell = row[column.Index];
                 if (column.Kind == ColumnKind.Numeric)
                 {
-                    if (!TextFeatureEncoder.TryParseFloat(cell, out var value))
-                        throw new InvalidDataException($"Non-numeric value '{cell}' in column '{column.Header}' at row {rowIndex + dataStart + 1}.");
-
-                    rowFeatures[featureIndex[column.Header]] = value;
+                    rowFeatures[featureIndex[column.Header]] = TextFeatureEncoder.ParseFloatOrZero(cell);
                     continue;
                 }
 
@@ -259,6 +254,17 @@ internal static class CsvFeatureParser
             || header.Contains("url", StringComparison.OrdinalIgnoreCase)
             || header.Contains("country", StringComparison.OrdinalIgnoreCase)
             || header.Contains("residence", StringComparison.OrdinalIgnoreCase);
+    }
+
+    static string[] NormalizeRow(string[] row, int columnCount)
+    {
+        if (row.Length == columnCount)
+            return row;
+
+        var normalized = new string[columnCount];
+        var copyCount = Math.Min(row.Length, columnCount);
+        Array.Copy(row, normalized, copyCount);
+        return normalized;
     }
 
     static string[] SplitCsvLine(string line, char delimiter)
