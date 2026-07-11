@@ -112,7 +112,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install_gamma.ps1
 #### 3. Add to your patch
 
 **Dependencies → Files → Add Existing** →  
-`C:\Users\sebas\Nextcloud\_QUADRATURE\01_PROJECTS\01_Current\2026_Schaufler\_Dev\Umap_TSNE_Gamma\lib\VL.DimensionReduction.dll`
+`...\Umap_TSNE_Gamma\lib\VL.DimensionReduction.dll`
+
+**Important:** Gamma loads dependency DLLs from the same `lib\` folder (`UMAP.dll`, `Accord*.dll`, `MathNet.Numerics.dll`). The deploy script copies them automatically — do not reference only the main DLL in isolation.
 
 Nodes appear under **DimensionReduction**.
 
@@ -222,10 +224,6 @@ Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default.
 
 Outputs: `Positions 2D`, `Positions 3D`, `Positions 4D`, `Colors`, `Compute Error`, `Is Ready`.
 
----
-
-| Pin | Default | Meaning |
-|-----|---------|---------|
 ---
 
 ## Build & pack commands (from repo root)

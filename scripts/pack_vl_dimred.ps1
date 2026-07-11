@@ -30,7 +30,16 @@ if (-not (Test-Path $dll)) { throw "Missing: $dll" }
 $libOut = Join-Path $pkg "lib\net8.0-windows7.0"
 New-Item -ItemType Directory -Force -Path $libOut, (Join-Path $pkg "docs") | Out-Null
 
-Copy-Item -Force $dll (Join-Path $libOut "VL.DimensionReduction.dll")
+# Copy main DLL plus runtime dependencies (Gamma probes the lib folder).
+$depSkip = @("VL.", "Stride.", "Microsoft.", "System.", "NuGet.", "ServiceWire", "CommunityToolkit.")
+Get-ChildItem (Join-Path $root "lib") -File | ForEach-Object {
+    if ($_.Extension -eq ".dll") {
+        Copy-Item -Force $_.FullName (Join-Path $libOut $_.Name)
+    }
+}
+# Also copy config if present
+$config = Join-Path $root "lib\Accord.dll.config"
+if (Test-Path $config) { Copy-Item -Force $config (Join-Path $libOut "Accord.dll.config") }
 Copy-Item -Force (Join-Path $src "VL.DimensionReduction.vl") (Join-Path $pkg "VL.DimensionReduction.vl")
 Copy-Item -Force (Join-Path $pkg "docs\README.md") (Join-Path $pkg "docs\README.md") -ErrorAction SilentlyContinue
 if (-not (Test-Path (Join-Path $pkg "docs\README.md"))) {

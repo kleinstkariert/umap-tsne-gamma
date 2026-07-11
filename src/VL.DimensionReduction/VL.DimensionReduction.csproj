@@ -6,8 +6,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <RootNamespace>VL.DimensionReduction</RootNamespace>
     <AssemblyName>VL.DimensionReduction</AssemblyName>
-    <OutputPath>..\..\lib\</OutputPath>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Accord.MachineLearning" Version="3.8.0" />

@@ -23,6 +23,7 @@ Write-Host "     $env:LOCALAPPDATA\vvvv\gamma\nugets\VL.DimensionReduction.0.1.0
 Write-Host "  4. Start Gamma normally"
 Write-Host "  5. Dependencies -> Files -> Add Existing -> select:"
 Write-Host "     $dll"
+Write-Host "     (UMAP.dll, Accord*.dll, MathNet.Numerics.dll must stay in the same lib\ folder)"
 Write-Host "  6. Node browser -> category DimensionReduction"
 Write-Host "  7. Open gamma\tests\Embed3D_CsvTest.vl"
 Write-Host ""
