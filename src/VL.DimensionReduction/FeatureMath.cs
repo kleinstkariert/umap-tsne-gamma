@@ -26,6 +26,36 @@ internal sealed class SeededRandomGenerator : IProvideRandomValues
 
 internal static class FeatureMath
 {
+    public const int MaxNonLinearInputDims = 50;
+    public const int MaxFeatures = 300;
+
+    public static double[][] ToJagged(float[][] data)
+    {
+        if (data.Length == 0)
+            return Array.Empty<double[]>();
+
+        var result = new double[data.Length][];
+        for (var i = 0; i < data.Length; i++)
+        {
+            var row = data[i];
+            var converted = new double[row.Length];
+            for (var j = 0; j < row.Length; j++)
+                converted[j] = row[j];
+            result[i] = converted;
+        }
+
+        return result;
+    }
+
+    public static double[][] ReduceInputForNonLinear(EmbeddingMethod method, double[][] data)
+    {
+        if (method == EmbeddingMethod.PCA || data.Length == 0 || data[0].Length <= MaxNonLinearInputDims)
+            return data;
+
+        var projected = PcaReduce(data, MaxNonLinearInputDims);
+        return projected.Select(row => row.Select(v => (double)v).ToArray()).ToArray();
+    }
+
     public static double[][] ToJagged(Spread<float> features, int sampleCount, int featureDimensions)
     {
         if (sampleCount <= 0 || featureDimensions <= 0)
@@ -110,9 +140,12 @@ internal static class FeatureMath
         if (data.Length == 0)
             return Array.Empty<float[]>();
 
-        outputDimensions = Math.Clamp(outputDimensions, 1, data[0].Length);
         var sampleCount = data.Length;
         var featureDimensions = data[0].Length;
+        outputDimensions = Math.Clamp(outputDimensions, 1, Math.Min(sampleCount, featureDimensions));
+
+        if (featureDimensions > 256 || featureDimensions > sampleCount)
+            return PcaReduceViaGram(data, outputDimensions);
 
         var matrix = DenseMatrix.Create(sampleCount, featureDimensions, 0.0);
         for (var i = 0; i < sampleCount; i++)
@@ -134,6 +167,47 @@ internal static class FeatureMath
             }
 
             result[i] = row;
+        }
+
+        return result;
+    }
+
+    static float[][] PcaReduceViaGram(double[][] data, int outputDimensions)
+    {
+        var sampleCount = data.Length;
+        var featureDimensions = data[0].Length;
+
+        var means = new double[featureDimensions];
+        for (var j = 0; j < featureDimensions; j++)
+        {
+            double sum = 0;
+            for (var i = 0; i < sampleCount; i++)
+                sum += data[i][j];
+            means[j] = sum / sampleCount;
+        }
+
+        var matrix = DenseMatrix.Create(sampleCount, featureDimensions, (i, j) => data[i][j] - means[j]);
+        var gram = matrix * matrix.Transpose();
+        var evd = gram.Evd(Symmetricity.Symmetric);
+
+        var pairs = new List<(double Value, int Index)>(sampleCount);
+        for (var i = 0; i < sampleCount; i++)
+            pairs.Add((evd.EigenValues[i].Real, i));
+
+        pairs.Sort((a, b) => b.Value.CompareTo(a.Value));
+
+        var result = new float[sampleCount][];
+        for (var row = 0; row < sampleCount; row++)
+        {
+            var coords = new float[outputDimensions];
+            for (var d = 0; d < outputDimensions; d++)
+            {
+                var idx = pairs[d].Index;
+                var scale = Math.Sqrt(Math.Max(0, pairs[d].Value));
+                coords[d] = (float)(evd.EigenVectors[row, idx] * scale);
+            }
+
+            result[row] = coords;
         }
 
         return result;
@@ -332,9 +406,7 @@ internal static class EmbeddingEngine
     public static bool TryCompute(
         out float[][] embedding,
         out string error,
-        Spread<float> features,
-        int sampleCount,
-        int featureDimensions,
+        FeatureMatrix features,
         EmbeddingMethod method,
         int outputDimensions,
         bool standardize,
@@ -349,14 +421,26 @@ internal static class EmbeddingEngine
         embedding = Array.Empty<float[]>();
         error = "";
 
-        if (!compute || sampleCount <= 0 || featureDimensions <= 0 || features.Count < sampleCount * featureDimensions)
+        if (!compute)
             return false;
+
+        if (!features.IsValid)
+        {
+            error = "No feature matrix. Bang Reload on CsvFeatureLoader first.";
+            return false;
+        }
 
         try
         {
-            var raw = FeatureMath.ToJagged(features, sampleCount, featureDimensions);
+            var inputDims = features.ColumnCount;
+            var raw = FeatureMath.ToJagged(features.Data);
             if (standardize)
                 raw = FeatureMath.Standardize(raw);
+
+            raw = FeatureMath.ReduceInputForNonLinear(method, raw);
+            var reducedDims = raw.Length > 0 ? raw[0].Length : 0;
+            if (reducedDims < inputDims && method != EmbeddingMethod.PCA)
+                error = $"PCA pre-pass: {inputDims} -> {reducedDims} dims before {method}.";
 
             outputDimensions = Math.Clamp(outputDimensions, 2, 4);
             embedding = FeatureMath.Reduce(method, raw, outputDimensions, seed, perplexity, maxIterations, neighbors, minDist);
@@ -366,7 +450,7 @@ internal static class EmbeddingEngine
         }
         catch (Exception ex)
         {
-            error = ex.Message;
+            error = string.IsNullOrEmpty(error) ? ex.Message : $"{error} {ex.Message}";
             embedding = Array.Empty<float[]>();
             return false;
         }

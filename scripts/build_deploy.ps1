@@ -40,8 +40,14 @@ Get-ChildItem $buildOut -File | ForEach-Object {
             }
         }
         if (-not $skip) {
-            Copy-Item -Force $_.FullName (Join-Path $libDir $name)
-            $copied++
+            $dest = Join-Path $libDir $name
+            try {
+                Copy-Item -Force $_.FullName $dest -ErrorAction Stop
+                $copied++
+            }
+            catch {
+                if (-not (Test-Path $dest)) { throw }
+            }
         }
     }
 }

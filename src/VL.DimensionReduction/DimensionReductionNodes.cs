@@ -8,7 +8,7 @@ public sealed class CsvFeatureLoader
     string error = "";
 
     public void Update(
-        out Spread<float> features,
+        out FeatureMatrix features,
         out int rowCount,
         out int columnCount,
         out Spread<string> labels,
@@ -42,7 +42,7 @@ public sealed class CsvFeatureLoader
             }
         }
 
-        features = featureSet.Features;
+        features = new FeatureMatrix(featureSet.Matrix);
         rowCount = featureSet.SampleCount;
         columnCount = featureSet.FeatureDimensions;
         labels = featureSet.Labels;
@@ -50,7 +50,7 @@ public sealed class CsvFeatureLoader
     }
 }
 
-/// <summary>PCA / t-SNE / UMAP reducer. Feed a flat feature spread plus row/column counts.</summary>
+/// <summary>PCA / t-SNE / UMAP reducer. Connect FeatureMatrix from loader (not a flat Spread).</summary>
 [ProcessNode]
 public sealed class DimensionReducer
 {
@@ -74,9 +74,7 @@ public sealed class DimensionReducer
         out Spread<Color4> colors,
         out string computeError,
         out bool isReady,
-        Spread<float> features,
-        int rowCount,
-        int columnCount,
+        FeatureMatrix features,
         EmbeddingMethod method = EmbeddingMethod.UMAP,
         int outputDimensions = 3,
         bool compute = false)
@@ -85,8 +83,6 @@ public sealed class DimensionReducer
                 out var embedding,
                 out error,
                 features,
-                rowCount,
-                columnCount,
                 method,
                 outputDimensions,
                 standardize: true,

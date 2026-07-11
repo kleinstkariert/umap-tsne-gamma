@@ -150,18 +150,16 @@ Wire **Positions** to Stride/Fuse for visualization.
 ## Example wiring
 
 ```
-[CsvFeatureLoader]  (optional — or build features yourself)
-  File Path → IO Path pad (not String)
-  Has Header → true
-  Reload → bang once
-  → Features, Row Count, Column Count
+[CsvFeatureLoader]  (optional)
+  File Path → IO Path pad
+  Reload → bang
+  → Features (FeatureMatrix), Row Count, Column Count
 
 [DimensionReducer]
-  Features / Row Count / Column Count ← loader (or your spreads)
+  Features ← FeatureMatrix from loader (one wire — not Spread<float>)
   Method → UMAP | TSNE | PCA
   Output Dimensions → 2 | 3 | 4
   Compute → bang
-  Positions 3D → Fuse / Stride point render
 ```
 
 Advanced options (standardize, perplexity, neighbors, seed, …) use sensible defaults inside the node.
@@ -207,17 +205,17 @@ Use this when a column should not influence the layout (existing positions, URLs
 | Has Header | bool | true | First row is header |
 | Reload | bang | — | Load / reload file |
 
-Outputs: `Features`, `Row Count`, `Column Count`, `Labels`, `Load Error`.
+Outputs: `Features` (**FeatureMatrix**), `Row Count`, `Column Count`, `Labels`, `Load Error`.
 
-Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default. Empty or unparseable numeric cells are treated as **0** (missing-value imputation). Short rows are padded with empty cells.
+Large CSVs use **FeatureMatrix** (object reference) instead of a flat `Spread<float>` wire — Gamma cannot shuttle millions of floats between nodes.
+
+Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default. Empty or unparseable numeric cells are treated as **0**. For UMAP/t-SNE with >50 feature columns, a **PCA pre-pass to 50 dims** runs automatically.
 
 ## Pins (`DimensionReducer`)
 
 | Pin | Default | Meaning |
 |-----|---------|---------|
-| Features | — | Flat spread (`rowCount × columnCount` floats) |
-| Row Count | — | Number of CSV rows / samples |
-| Column Count | — | Features per row |
+| Features | — | **FeatureMatrix** from `CsvFeatureLoader` (not a Spread) |
 | Method | UMAP | PCA / TSNE / UMAP |
 | Output Dimensions | 3 | 2, 3, or 4 |
 | Compute | bang | Run embedding |

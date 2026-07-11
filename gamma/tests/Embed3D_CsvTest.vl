@@ -41,8 +41,6 @@
             <Pin Id="PinComputeError" Name="Compute Error" Kind="OutputPin" />
             <Pin Id="PinIsReady" Name="Is Ready" Kind="OutputPin" />
             <Pin Id="PinEmbFeatures" Name="Features" Kind="InputPin" />
-            <Pin Id="PinEmbRowCount" Name="Row Count" Kind="InputPin" />
-            <Pin Id="PinEmbColumnCount" Name="Column Count" Kind="InputPin" />
             <Pin Id="PinMethod" Name="Method" Kind="InputPin" />
             <Pin Id="PinOutputDims" Name="Output Dimensions" Kind="InputPin" />
             <Pin Id="PinCompute" Name="Compute" Kind="InputPin" />
@@ -100,8 +98,6 @@
         <Link Id="LnkHasHeader" Ids="PadHasHeader,PinHasHeader" />
         <Link Id="LnkReload" Ids="PadReload,PinReload" />
         <Link Id="LnkFeatures" Ids="PinFeatures,PinEmbFeatures" />
-        <Link Id="LnkRowCount" Ids="PinRowCount,PinEmbRowCount" />
-        <Link Id="LnkColumnCount" Ids="PinColumnCount,PinEmbColumnCount" />
         <Link Id="LnkMethod" Ids="PadMethod,PinMethod" />
         <Link Id="LnkOutputDims" Ids="PadOutputDims,PinOutputDims" />
         <Link Id="LnkCompute" Ids="PadCompute,PinCompute" />

@@ -53,6 +53,8 @@ internal static class CsvFeatureParser
         if (featureNames.Count == 0)
             throw new InvalidDataException("No features could be built from the selected CSV columns.");
 
+        featureNames = PruneFeatureNames(columns, dataRows, featureNames, FeatureMath.MaxFeatures);
+
         var sampleCount = dataRows.Length;
         var featureDimensions = featureNames.Count;
         var featureIndex = featureNames
@@ -60,7 +62,7 @@ internal static class CsvFeatureParser
             .ToDictionary(x => x.name, x => x.index, StringComparer.OrdinalIgnoreCase);
 
         var labels = new SpreadBuilder<string>(sampleCount);
-        var features = new SpreadBuilder<float>(sampleCount * featureDimensions);
+        var matrix = new float[sampleCount][];
 
         for (var rowIndex = 0; rowIndex < dataRows.Length; rowIndex++)
         {
@@ -85,15 +87,64 @@ internal static class CsvFeatureParser
                 }
             }
 
-            foreach (var value in rowFeatures)
-                features.Add(value);
+            matrix[rowIndex] = rowFeatures;
         }
 
         var columnNames = new SpreadBuilder<string>(featureDimensions);
         foreach (var name in featureNames)
             columnNames.Add(name);
 
-        return new FeatureSet(labels.ToSpread(), features.ToSpread(), sampleCount, featureDimensions, columnNames.ToSpread());
+        return new FeatureSet(labels.ToSpread(), matrix, columnNames.ToSpread());
+    }
+
+    static List<string> PruneFeatureNames(List<ColumnSpec> columns, string[][] dataRows, List<string> featureNames, int maxFeatures)
+    {
+        if (featureNames.Count <= maxFeatures)
+            return featureNames;
+
+        var numericNames = new HashSet<string>(
+            columns.Where(c => c.Kind == ColumnKind.Numeric).Select(c => c.Header),
+            StringComparer.OrdinalIgnoreCase);
+
+        var keptNumeric = featureNames.Where(n => numericNames.Contains(n)).ToList();
+        var textNames = featureNames.Where(n => !numericNames.Contains(n)).ToList();
+        var textBudget = Math.Max(0, maxFeatures - keptNumeric.Count);
+
+        if (textBudget <= 0 || textNames.Count == 0)
+            return keptNumeric.Take(maxFeatures).ToList();
+
+        var textSet = textNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var frequencies = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var name in textNames)
+            frequencies[name] = 0;
+
+        foreach (var column in columns)
+        {
+            if (column.Kind != ColumnKind.Text)
+                continue;
+
+            foreach (var row in dataRows)
+            {
+                foreach (var token in TextFeatureEncoder.Tokenize(column.Header, row[column.Index]))
+                {
+                    if (textSet.Contains(token))
+                        frequencies[token] = frequencies.GetValueOrDefault(token) + 1;
+                }
+            }
+        }
+
+        var topText = frequencies
+            .OrderByDescending(kv => kv.Value)
+            .ThenBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase)
+            .Take(textBudget)
+            .Select(kv => kv.Key)
+            .ToList();
+
+        var result = new List<string>(keptNumeric.Count + topText.Count);
+        result.AddRange(keptNumeric);
+        result.AddRange(topText);
+        result.Sort(StringComparer.OrdinalIgnoreCase);
+        return result;
     }
 
     static List<string> BuildFeatureNames(List<ColumnSpec> columns, string[][] dataRows)
