@@ -22,8 +22,6 @@
               <Choice Kind="ProcessAppFlag" Name="DimensionReducer" />
             </p:NodeReference>
             <Pin Id="Kir6eZKRIn5M21HDMHnr3U" Name="Features" Kind="InputPin" />
-            <Pin Id="LIslWFQf2hELIuyWA3pn5K" Name="Row Count" Kind="InputPin" />
-            <Pin Id="LdUyBveIJdePM9oJBZVleJ" Name="Column Count" Kind="InputPin" />
             <Pin Id="D4UTOZsUpjqQRMvQRoZF3O" Name="Method" Kind="InputPin" />
             <Pin Id="K8UCgMsvddLL2IqKqNWZ1x" Name="Output Dimensions" Kind="InputPin" />
             <Pin Id="Oi5PYEBM7LGLVy6DTWyHA6" Name="Compute" Kind="InputPin" />
@@ -76,7 +74,6 @@
           </Pad>
           <Pad Id="AJMLBYXYDLgLp5gPEn2OBn" Comment="Features" Bounds="-147,-279,35,33" ShowValueBox="true" isIOBox="true" />
           <Pad Id="TrXqbYxVQ9eMJSQGsqsMRZ" Comment="Row Count" Bounds="-30,-349,35,15" ShowValueBox="true" isIOBox="true" />
-          <ControlPoint Id="GU4dp9UGI1bPcqOnBj5sAn" Bounds="-1,-360" />
           <Pad Id="NDd7GCYP9jKObB4qiq4sJU" Comment="Column Count" Bounds="-12,-330,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="E2IiMEYuyUQL0Ydfo7Bedf" Comment="Load Error" Bounds="82,-350,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="VP0ssvp0IEdNXmJBFt1BK7" Comment="Compute Error" Bounds="45,-250,35,15" ShowValueBox="true" isIOBox="true" />
@@ -118,8 +115,6 @@
         <Link Id="DlhNtxPvC6cLXWo9ueTwAn" Ids="U72SeJjSCiHPDS22EpJVwV,LniGA24Im2dNExmHV6dxoF" />
         <Link Id="OyC0dSK5p44PFrev3xQRjL" Ids="M5B8JapCryANOxL1Qngn1i,SkI01Dqfc68PVPPV3C86W1" />
         <Link Id="JLLUl5KjwHtNiIDZFtrzoM" Ids="KQ6C1TlD4eNOnlzAulMJD9,Kir6eZKRIn5M21HDMHnr3U" />
-        <Link Id="UQHZoJRomrWQGCvd5bk16c" Ids="Ael7lgN9i6RNY4zcXnJhzC,LIslWFQf2hELIuyWA3pn5K" />
-        <Link Id="Cu9XBhYUohjOtRvh99otdt" Ids="F1mcxyswVC1PjQLbWIjmXH,GU4dp9UGI1bPcqOnBj5sAn,LdUyBveIJdePM9oJBZVleJ" />
         <Link Id="VEVGo8OJbLbPVbluGcIG3U" Ids="SwsvB08zo2qOrg0MKjbWUy,D4UTOZsUpjqQRMvQRoZF3O" />
         <Link Id="EAfiyPFcIAbQRYEfqkduE9" Ids="KQ6C1TlD4eNOnlzAulMJD9,AJMLBYXYDLgLp5gPEn2OBn" />
         <Link Id="SmWofgI8ky8L972oyRWedp" Ids="Ael7lgN9i6RNY4zcXnJhzC,TrXqbYxVQ9eMJSQGsqsMRZ" />
