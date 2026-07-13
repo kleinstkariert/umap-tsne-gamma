@@ -6,6 +6,8 @@ public sealed class CsvFeatureLoader
 {
     FeatureSet featureSet = FeatureSet.Empty;
     string error = "";
+    string loadedPath = "";
+    int appliedMaxFeatures = -1;
 
     public void Update(
         out FeatureMatrix features,
@@ -15,30 +17,36 @@ public sealed class CsvFeatureLoader
         out string loadError,
         VL.Lib.IO.Path filePath,
         bool reload,
-        bool hasHeader = true)
+        bool hasHeader = true,
+        int maxFeatures = FeatureMath.DefaultMaxFeatures)
     {
-        if (reload)
+        var path = filePath.ToString();
+        var shouldLoad = !string.IsNullOrWhiteSpace(path)
+            && (reload || (path == loadedPath && maxFeatures != appliedMaxFeatures && appliedMaxFeatures >= 0));
+
+        if (shouldLoad)
         {
-            var path = filePath.ToString();
-            if (!string.IsNullOrWhiteSpace(path))
+            try
             {
-                try
-                {
-                    featureSet = CsvFeatureParser.Load(
-                        path,
-                        FeatureColumnMode.AutoAll,
-                        "",
-                        "ID",
-                        "ID",
-                        ',',
-                        hasHeader);
-                    error = "";
-                }
-                catch (Exception ex)
-                {
-                    featureSet = FeatureSet.Empty;
-                    error = ex.Message;
-                }
+                featureSet = CsvFeatureParser.Load(
+                    path,
+                    FeatureColumnMode.AutoAll,
+                    "",
+                    "ID",
+                    "ID",
+                    ',',
+                    hasHeader,
+                    maxFeatures);
+                error = "";
+                loadedPath = path;
+                appliedMaxFeatures = maxFeatures;
+            }
+            catch (Exception ex)
+            {
+                featureSet = FeatureSet.Empty;
+                error = ex.Message;
+                loadedPath = "";
+                appliedMaxFeatures = -1;
             }
         }
 

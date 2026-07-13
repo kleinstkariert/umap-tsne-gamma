@@ -26,8 +26,8 @@ internal sealed class SeededRandomGenerator : IProvideRandomValues
 
 internal static class FeatureMath
 {
+    public const int DefaultMaxFeatures = 300;
     public const int MaxNonLinearInputDims = 50;
-    public const int MaxFeatures = 300;
 
     public static double[][] ToJagged(float[][] data)
     {

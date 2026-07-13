@@ -27,6 +27,7 @@
             <Pin Id="PinLoadError" Name="Load Error" Kind="OutputPin" />
             <Pin Id="PinFilePath" Name="File Path" Kind="InputPin" />
             <Pin Id="PinHasHeader" Name="Has Header" Kind="InputPin" />
+            <Pin Id="PinMaxFeatures" Name="Max Features" Kind="InputPin" />
             <Pin Id="PinReload" Name="Reload" Kind="InputPin" />
           </Node>
           <Node Bounds="120,280,200,19" Id="NodeReducer">
@@ -56,7 +57,12 @@
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="PadReload" Comment="Reload CSV" Bounds="400,180,35,35" ShowValueBox="true" isIOBox="true" Value="false">
+          <Pad Id="PadMaxFeatures" Comment="Max Features (0 = no limit)" Bounds="400,210,35,15" ShowValueBox="true" isIOBox="true" Value="300">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Integer32" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="PadReload" Comment="Reload CSV" Bounds="400,240,35,35" ShowValueBox="true" isIOBox="true" Value="false">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -98,6 +104,7 @@
         </ProcessDefinition>
         <Link Id="LnkFilePath" Ids="PadFilePath,PinFilePath" />
         <Link Id="LnkHasHeader" Ids="PadHasHeader,PinHasHeader" />
+        <Link Id="LnkMaxFeatures" Ids="PadMaxFeatures,PinMaxFeatures" />
         <Link Id="LnkReload" Ids="PadReload,PinReload" />
         <Link Id="LnkFeatures" Ids="PinFeatures,PinEmbFeatures" />
         <Link Id="LnkMethod" Ids="PadMethod,PinMethod" />

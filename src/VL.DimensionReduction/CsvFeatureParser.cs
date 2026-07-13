@@ -12,7 +12,8 @@ internal static class CsvFeatureParser
         string excludeColumns,
         string labelColumn,
         char delimiter,
-        bool hasHeader)
+        bool hasHeader,
+        int maxFeatures = FeatureMath.DefaultMaxFeatures)
     {
         if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
             throw new FileNotFoundException("CSV file not found.", filePath);
@@ -56,7 +57,7 @@ internal static class CsvFeatureParser
         if (featureNames.Count == 0)
             throw new InvalidDataException("No features could be built from the selected CSV columns.");
 
-        featureNames = PruneFeatureNames(columns, dataRows, featureNames, FeatureMath.MaxFeatures);
+        featureNames = PruneFeatureNames(columns, dataRows, featureNames, maxFeatures);
 
         var sampleCount = dataRows.Length;
         var featureDimensions = featureNames.Count;
@@ -102,7 +103,7 @@ internal static class CsvFeatureParser
 
     static List<string> PruneFeatureNames(List<ColumnSpec> columns, string[][] dataRows, List<string> featureNames, int maxFeatures)
     {
-        if (featureNames.Count <= maxFeatures)
+        if (maxFeatures <= 0 || featureNames.Count <= maxFeatures)
             return featureNames;
 
         var numericNames = new HashSet<string>(
