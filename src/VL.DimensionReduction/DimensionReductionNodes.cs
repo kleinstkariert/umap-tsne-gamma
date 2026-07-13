@@ -64,6 +64,8 @@ public sealed class CsvCellLoader
 {
     CsvTable table = CsvTable.Empty;
     string error = "";
+    string loadedPath = "";
+    char appliedDelimiter = '\0';
 
     public void Update(
         out Spread<Spread<string>> rows,
@@ -73,23 +75,29 @@ public sealed class CsvCellLoader
         out string loadError,
         VL.Lib.IO.Path filePath,
         bool reload,
-        bool hasHeader = true)
+        bool hasHeader = true,
+        string separator = ",")
     {
-        if (reload)
+        var path = filePath.ToString();
+        var delimiter = ParseDelimiter(separator);
+        var shouldLoad = !string.IsNullOrWhiteSpace(path)
+            && (reload || (path == loadedPath && delimiter != appliedDelimiter && appliedDelimiter != '\0'));
+
+        if (shouldLoad)
         {
-            var path = filePath.ToString();
-            if (!string.IsNullOrWhiteSpace(path))
+            try
             {
-                try
-                {
-                    table = CsvTable.Load(path, ',', hasHeader);
-                    error = "";
-                }
-                catch (Exception ex)
-                {
-                    table = CsvTable.Empty;
-                    error = ex.Message;
-                }
+                table = CsvTable.Load(path, delimiter, hasHeader);
+                error = "";
+                loadedPath = path;
+                appliedDelimiter = delimiter;
+            }
+            catch (Exception ex)
+            {
+                table = CsvTable.Empty;
+                error = ex.Message;
+                loadedPath = "";
+                appliedDelimiter = '\0';
             }
         }
 
@@ -98,6 +106,14 @@ public sealed class CsvCellLoader
         rowCount = table.RowCount;
         columnCount = table.ColumnCount;
         loadError = error;
+    }
+
+    static char ParseDelimiter(string separator)
+    {
+        if (string.IsNullOrEmpty(separator))
+            return ',';
+
+        return separator[0];
     }
 }
 

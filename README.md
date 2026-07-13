@@ -230,6 +230,7 @@ Raw string table — same idea as FileReader + SplitToLines + per-line Split, bu
 |-----|------|---------|---------|
 | File Path | **Path** | — | CSV file |
 | Has Header | bool | true | First row is header (still included in `Rows`; also on `Header` pin) |
+| Separator | string | `,` | Field delimiter (first character used, e.g. `;` for European CSV) |
 | Reload | bang | — | Load / reload file |
 
 Outputs: `Rows` (**Spread&lt;Spread&lt;string&gt;&gt;**), `Header`, `Row Count`, `Column Count`, `Load Error`.
