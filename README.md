@@ -96,7 +96,7 @@ Then you can run scripts normally:
 
 ### Use DLL file reference — not VL Nugets
 
-The `.nupkg` install path is **broken** on Gamma 7.2 (same `__AdaptiveImplementations__` error as `VL.NBody.CUDA`). See `../nbod-agent-handoff/dimension-reduction-nuget-handoff.md`.
+The `.nupkg` install path is **broken** on Gamma 7.2 (same `__AdaptiveImplementations__` error as `VL.NBody.CUDA`). See `../nbod-agent-handoff/umap-tsne-gamma-agent-handoff.md` (full session + NuGet roadmap).
 
 #### 1. Recover if Gamma is broken
 
