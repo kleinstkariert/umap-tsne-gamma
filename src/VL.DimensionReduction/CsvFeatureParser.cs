@@ -27,7 +27,7 @@ internal static class CsvFeatureParser
         {
             if (string.IsNullOrWhiteSpace(line))
                 continue;
-            rows.Add(SplitCsvLine(line, delimiter));
+            rows.Add(CsvLineParser.SplitLine(line, delimiter));
         }
 
         if (rows.Count == 0)
@@ -306,43 +306,5 @@ internal static class CsvFeatureParser
         var copyCount = Math.Min(row.Length, columnCount);
         Array.Copy(row, normalized, copyCount);
         return normalized;
-    }
-
-    static string[] SplitCsvLine(string line, char delimiter)
-    {
-        var cells = new List<string>();
-        var current = new StringBuilder();
-        var inQuotes = false;
-
-        for (var i = 0; i < line.Length; i++)
-        {
-            var c = line[i];
-            if (c == '"')
-            {
-                if (inQuotes && i + 1 < line.Length && line[i + 1] == '"')
-                {
-                    current.Append('"');
-                    i++;
-                }
-                else
-                {
-                    inQuotes = !inQuotes;
-                }
-
-                continue;
-            }
-
-            if (c == delimiter && !inQuotes)
-            {
-                cells.Add(current.ToString());
-                current.Clear();
-                continue;
-            }
-
-            current.Append(c);
-        }
-
-        cells.Add(current.ToString());
-        return cells.ToArray();
     }
 }

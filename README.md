@@ -14,7 +14,9 @@ Load heterogeneous CSV tables (Forbes billionaires, companies, ETFs, …), turn 
 
 Output: one **`DimensionReducer`** node (2D / 3D / 4D + colors in one pass).
 
-Optional helper: **`CsvFeatureLoader`** — CSV → flat feature spread (or feed your own spreads into `DimensionReducer`).
+Optional helper: **`CsvFeatureLoader`** — CSV → feature matrix for embedding.
+
+Optional helper: **`CsvCellLoader`** — CSV → `Spread<Spread<string>>` raw cells.
 
 ---
 
@@ -219,6 +221,20 @@ Large CSVs use **FeatureMatrix** (object reference) instead of a flat `Spread<fl
 5. Empty or unparseable numeric cells → **0**.
 
 For UMAP/t-SNE with >50 feature columns after pruning, a **PCA pre-pass to 50 dims** runs automatically before the non-linear embed.
+
+## Pins (`CsvCellLoader`)
+
+Raw string table — same idea as FileReader + SplitToLines + per-line Split, but one node with quote-aware CSV parsing.
+
+| Pin | Type | Default | Meaning |
+|-----|------|---------|---------|
+| File Path | **Path** | — | CSV file |
+| Has Header | bool | true | First row is header (still included in `Rows`; also on `Header` pin) |
+| Reload | bang | — | Load / reload file |
+
+Outputs: `Rows` (**Spread&lt;Spread&lt;string&gt;&gt;**), `Header`, `Row Count`, `Column Count`, `Load Error`.
+
+State is cached in the node until **Reload** (same role as a **Cache** region). Faster than patching FileReader + ForEach because parsing runs once in C# with proper quoted-field handling (commas inside `"..."` are not split).
 
 ## Pins (`DimensionReducer`)
 

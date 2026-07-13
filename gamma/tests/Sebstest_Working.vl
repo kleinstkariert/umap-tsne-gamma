@@ -33,7 +33,7 @@
             <Pin Id="KVQaLLcUR7yPPL5Grx4VuK" Name="Is Computing" Kind="OutputPin" />
             <Pin Id="BlR2QwaGaKKNfnACa5rlSn" Name="Is Ready" Kind="OutputPin" />
           </Node>
-          <Node Bounds="-51,-510,135,19" Id="RkNRoUnnqaiL2xzqEEt4wV">
+          <Node Bounds="-51,-932,135,19" Id="RkNRoUnnqaiL2xzqEEt4wV">
             <p:NodeReference LastCategoryFullName="DimensionReduction" LastDependency="VL.DimensionReduction.dll">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="CsvFeatureLoader" />
@@ -46,13 +46,14 @@
             <Pin Id="F1mcxyswVC1PjQLbWIjmXH" Name="Feature Count" Kind="OutputPin" />
             <Pin Id="KNS3PA7R5UeNj7ITLqBHFA" Name="Labels" Kind="OutputPin" />
             <Pin Id="VlHozUy0dQyLz5eKTt7qp5" Name="Load Error" Kind="OutputPin" />
+            <Pin Id="AqRQxh15S7SOGXKZILtLS7" Name="Max Features" Kind="InputPin" />
           </Node>
-          <Pad Id="CSMlCe3MD1XNJkVuQtjiaU" Comment="File Path" Bounds="-49,-585,140,15" ShowValueBox="true" isIOBox="true" Value="..\..\data\custom\forbes_billionaires_JOINED_connections_industries_full.csv">
+          <Pad Id="CSMlCe3MD1XNJkVuQtjiaU" Comment="File Path" Bounds="-49,-1019,252,15" ShowValueBox="true" isIOBox="true" Value="..\..\data\custom\forbes_billionaires_JOINED_connections_industries_full.csv">
             <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Path" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="U72SeJjSCiHPDS22EpJVwV" Comment="Reload" Bounds="16,-560,35,35" ShowValueBox="true" isIOBox="true" Value="false">
+          <Pad Id="U72SeJjSCiHPDS22EpJVwV" Comment="Reload" Bounds="-6,-980,35,33" ShowValueBox="true" isIOBox="true" Value="false">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -60,7 +61,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="M5B8JapCryANOxL1Qngn1i" Comment="Has Header" Bounds="81,-540,35,35" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="M5B8JapCryANOxL1Qngn1i" Comment="Has Header" Bounds="81,-962,35,35" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
@@ -68,15 +69,15 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="SwsvB08zo2qOrg0MKjbWUy" Comment="Method" Bounds="32,-300,57,15" ShowValueBox="true" isIOBox="true" Value="TSNE">
+          <Pad Id="SwsvB08zo2qOrg0MKjbWUy" Comment="Method" Bounds="32,-300,57,15" ShowValueBox="true" isIOBox="true" Value="UMAP">
             <p:TypeAnnotation LastCategoryFullName="DimensionReduction" LastDependency="VL.DimensionReduction.dll">
               <Choice Kind="TypeFlag" Name="EmbeddingMethod" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="AJMLBYXYDLgLp5gPEn2OBn" Comment="Features" Bounds="-157,-465,85,77" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="TrXqbYxVQ9eMJSQGsqsMRZ" Comment="Row Count" Bounds="-17,-458,35,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NDd7GCYP9jKObB4qiq4sJU" Comment="Feature Count" Bounds="16,-410,35,15" ShowValueBox="true" isIOBox="true" Value="300" />
-          <Pad Id="E2IiMEYuyUQL0Ydfo7Bedf" Comment="Load Error" Bounds="81,-440,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="AJMLBYXYDLgLp5gPEn2OBn" Comment="Features" Bounds="-157,-887,85,77" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="TrXqbYxVQ9eMJSQGsqsMRZ" Comment="Row Count" Bounds="-17,-880,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="NDd7GCYP9jKObB4qiq4sJU" Comment="Feature Count" Bounds="16,-832,35,15" ShowValueBox="true" isIOBox="true" Value="300" />
+          <Pad Id="E2IiMEYuyUQL0Ydfo7Bedf" Comment="Load Error" Bounds="81,-862,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="VP0ssvp0IEdNXmJBFt1BK7" Comment="Compute Error" Bounds="113,-240,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="C3kDZ8ukGp8NRi6R7fO4Tk" Comment="Colors" Bounds="73,-209,35,95" ShowValueBox="true" isIOBox="true" />
           <Pad Id="S9BIw5Qv2lNOtNg4ws9ddk" Comment="Is Ready" Bounds="194,-209,35,35" ShowValueBox="true" isIOBox="true" />
@@ -88,7 +89,7 @@
               <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="GRaowyJbgqoOeR7ElaAWn3" Comment="Positions 3D" Bounds="-350,-199,306,121" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="GRaowyJbgqoOeR7ElaAWn3" Comment="Positions 3D" Bounds="-9,-50,306,121" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="-172,744,105,19" Id="KsWsFl3yOnbLezONpaXDRZ">
             <p:NodeReference LastCategoryFullName="Stride" LastDependency="VL.Stride.Engine.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -311,7 +312,7 @@
             <ControlPoint Id="PWTJbSoTOuCOTywhnZ4zsj" Bounds="114,330" Alignment="Top" />
             <ControlPoint Id="UxC1XwHIGb7OtVstK9es1h" Bounds="114,436" Alignment="Bottom" />
           </Node>
-          <Pad Id="NdhmEoL22J7PunXt9DolU6" Comment="Size" Bounds="-112,531,35,43" ShowValueBox="true" isIOBox="true" Value="0.06, 0.06, 0.06">
+          <Pad Id="NdhmEoL22J7PunXt9DolU6" Comment="Size" Bounds="-112,531,35,43" ShowValueBox="true" isIOBox="true" Value="0.04, 0.04, 0.04">
             <p:TypeAnnotation LastCategoryFullName="3D" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="Vector3" />
             </p:TypeAnnotation>
@@ -340,24 +341,6 @@
             <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="RGBA" />
             </p:TypeAnnotation>
-          </Pad>
-          <Pad Id="SaWKcCc504sNvRI5Tc7Xfs" Bounds="-309,181,41,41" ShowValueBox="true" isIOBox="true" Value="2.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="CoreLibBasics.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">20</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="SXBgUiu5q02OcJHx9PUc47" Bounds="-310,494,41,41" ShowValueBox="true" isIOBox="true" Value="1.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="CoreLibBasics.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">20</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
           </Pad>
           <Node Bounds="112,550,65,19" Id="GLtwEJmJMAYLc6uhNBN7ka">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.Collections.vl">
@@ -433,7 +416,88 @@
             <Pin Id="LjOOTY8I2ZpPBlsmrDvjdZ" Name="Reset" Kind="InputPin" />
             <Pin Id="OGAluPRXgeGN0sOvces7IA" Name="Time" Kind="OutputPin" />
           </Node>
-          <Pad Id="QUG58XnwPSnOHReaMgP612" Comment="Time" Bounds="339,-119,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="QUG58XnwPSnOHReaMgP612" Comment="ComputingTime" Bounds="339,-119,35,15" ShowValueBox="true" isIOBox="true" Value="84.34" />
+          <Overlay Id="SRmKy8pC5cbOLFmNKlmBRl" Name="Load CSV convert to Featurematrix" Bounds="-211,-1065,990,608" />
+          <Overlay Id="URzs38DZI3pPvySvwgiMvg" Name="Dimension Reduction" Bounds="-101,-427,620,540" />
+          <Pad Id="DvuIO85jbJ6Pgc6Jne7scG" Bounds="317,-330,218,145" ShowValueBox="true" isIOBox="true" Value="current Compute times:&#xD;&#xA;PCA: 80 sec&#xD;&#xA;TSNE: 118 sec&#xD;&#xA;UMAP: 85 sec&#xD;&#xA;&#xD;&#xA;">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Overlay Id="HCLOnPPZFdsORBsYrA0kRM" Name="Rendering Visualization" Bounds="-266,189,652,710" />
+          <Node Bounds="314,-939,63,19" Id="DGzjBS3A3B5LSmjRXqoqcX">
+            <p:NodeReference LastCategoryFullName="IO" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="FileReader (String)" />
+            </p:NodeReference>
+            <Pin Id="SGQAxREsnsFNVlJ8MWgQuc" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NXbsFNTNYWxOJ47gdMFogi" Name="File Path" Kind="InputPin" />
+            <Pin Id="MrZLhyRqsmqL1PwrHFyCNT" Name="Encoding" Kind="InputPin" />
+            <Pin Id="CmnQo9JoJrMNPm4RcSiYaA" Name="Read" Kind="InputPin" />
+            <Pin Id="Npb6vHoFp3TOR1XA5ySqlL" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="VIfMFiDNRuaQIKFk6WR5ax" Comment="Read" Bounds="374,-960,35,35" ShowValueBox="true" isIOBox="true" Value="false">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Bang</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="258,-903,144,170" Id="OXTvHyv3zFLMasid2aOrOu">
+            <p:NodeReference LastCategoryFullName="Primitive" LastDependency="Builtin">
+              <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
+              <CategoryReference Kind="Category" Name="Primitive" />
+              <Choice Kind="ProcessStatefulRegion" Name="Cache" />
+            </p:NodeReference>
+            <Pin Id="TF8ihNqbCDeOsG68jxMRd1" Name="Force" Kind="InputPin" />
+            <Pin Id="OGnCNtBrZnVLFm4zissaw2" Name="Dispose Cached Outputs" Kind="InputPin" />
+            <Pin Id="DZEXQ7IzUcvNOjFPvvQFrc" Name="Has Changed" Kind="OutputPin" />
+            <Patch Id="EQW7OVTd8n5M8cuxSxD4LE" ManuallySortedPins="true">
+              <Patch Id="Q3tIHUMfUYbQLt2KXKuec4" Name="Create" ManuallySortedPins="true" />
+              <Patch Id="HiBqgaq2I3iLUiA0rMxU5l" Name="Then" ManuallySortedPins="true" />
+              <Node Bounds="314,-880,71,19" Id="MTKmrnYzUAvMlDKnKT4y8f">
+                <p:NodeReference LastCategoryFullName="Primitive.String" LastDependency="VL.CoreLib.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="OperationCallFlag" Name="SplitToLines" />
+                </p:NodeReference>
+                <Pin Id="CJaNygWyiMKQTgeRx7eQOs" Name="Input" Kind="StateInputPin" />
+                <Pin Id="EDDrzLiLFGVMmqRsCUDXoh" Name="Remove Empty Lines" Kind="InputPin" />
+                <Pin Id="J9KXUPg7uoeN1zehmZhlga" Name="Output" Kind="StateOutputPin" />
+              </Node>
+              <Node Bounds="310,-850,80,86" Id="UAXmOVeRoaiPbV9c1bmt57">
+                <p:NodeReference LastCategoryFullName="Primitive" LastDependency="Builtin">
+                  <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
+                  <CategoryReference Kind="Category" Name="Primitive" />
+                  <Choice Kind="ApplicationStatefulRegion" Name="ForEach" />
+                </p:NodeReference>
+                <Pin Id="FEDVtmwUAcdM3841QffpEV" Name="Break" Kind="OutputPin" />
+                <Patch Id="JUARQiSiT4eLHouoD9NLIx" ManuallySortedPins="true">
+                  <Patch Id="EaxTIqiV3sIMdv9BCkCDK7" Name="Create" ManuallySortedPins="true" />
+                  <Patch Id="NpzJ7evEzVbPG3NuskNIB7" Name="Update" ManuallySortedPins="true" />
+                  <Patch Id="UismPwGmGuZOKJfUh3ujqS" Name="Dispose" ManuallySortedPins="true" />
+                  <Node Bounds="328,-818,45,19" Id="FzR7pExziUtLNcW3RtGDGO">
+                    <p:NodeReference LastCategoryFullName="Primitive.String" LastDependency="VL.CoreLib.vl">
+                      <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                      <Choice Kind="OperationCallFlag" Name="Split (String)" />
+                    </p:NodeReference>
+                    <Pin Id="BUDC8XM5qrZMvhfGoxVhBt" Name="Input" Kind="StateInputPin" />
+                    <Pin Id="JPjtv8afH43Mh6iAlNtXa3" Name="Separator" Kind="InputPin" DefaultValue="," />
+                    <Pin Id="AlFE5hMpCTJL8mCcDBS0f2" Name="Options" Kind="InputPin" />
+                    <Pin Id="CXKencZs1xkPmtlldejxrz" Name="Output" Kind="StateOutputPin" />
+                  </Node>
+                </Patch>
+                <ControlPoint Id="P5I4eUTYT33LvBSer2SIXi" Bounds="330,-844" Alignment="Top" />
+                <ControlPoint Id="JtdjKbYsgxuNJ1NcaVSoJa" Bounds="330,-770" Alignment="Bottom" />
+              </Node>
+            </Patch>
+            <ControlPoint Id="OMabZa3NCDDMlBejqPK6Zb" Bounds="330,-739" Alignment="Bottom" />
+          </Node>
+          <Pad Id="EWnZvwt5dKmQCLQIC6CPh8" Comment="" Bounds="330,-699,292,143" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="AkbRymLHbRGLhTUPWgVtFq" Name="Create" />
         <Patch Id="SGvZNgGcFMJMc1tGcgptnB" Name="Update" />
@@ -481,6 +545,15 @@
         <Link Id="PFpnv4l8m55MQumyttGCMK" Ids="KVQaLLcUR7yPPL5Grx4VuK,HefrSX2aOR6M2wMYyjNAac" />
         <Link Id="PPEg0rASHItM8Y5KMH6RD7" Ids="GfWVu4A84iGOPLuAmgwa1W,LjOOTY8I2ZpPBlsmrDvjdZ" />
         <Link Id="GQ5KF0jn0X1QMHbwFNtdQm" Ids="OGAluPRXgeGN0sOvces7IA,QUG58XnwPSnOHReaMgP612" />
+        <Link Id="HaHIG0Ti6qNPTczNmvRPSM" Ids="CSMlCe3MD1XNJkVuQtjiaU,NXbsFNTNYWxOJ47gdMFogi" />
+        <Link Id="HSK4rMpj5fsQEjoMMbYAer" Ids="VIfMFiDNRuaQIKFk6WR5ax,CmnQo9JoJrMNPm4RcSiYaA" />
+        <Link Id="D6XIr4dTgwsLF0ILmI2oEQ" Ids="Npb6vHoFp3TOR1XA5ySqlL,CJaNygWyiMKQTgeRx7eQOs" />
+        <Link Id="Q5MEqESHOuFO8KyxZhQLEg" Ids="J9KXUPg7uoeN1zehmZhlga,P5I4eUTYT33LvBSer2SIXi" />
+        <Link Id="H1wIWlRTAQOMkbYLJVjrlV" Ids="P5I4eUTYT33LvBSer2SIXi,BUDC8XM5qrZMvhfGoxVhBt" />
+        <Link Id="Ogil4mr7IzyNNLBmYbs3mW" Ids="CXKencZs1xkPmtlldejxrz,JtdjKbYsgxuNJ1NcaVSoJa" />
+        <Link Id="J081nUKWGKbNw59OyJU0kk" Ids="JtdjKbYsgxuNJ1NcaVSoJa,OMabZa3NCDDMlBejqPK6Zb" />
+        <Link Id="FPIORfCPsjaP5Di2S1Qktg" Ids="OMabZa3NCDDMlBejqPK6Zb,EWnZvwt5dKmQCLQIC6CPh8" />
+        <Link Id="PdZlm6I6Kj1OUBXxgO0fvH" Ids="VIfMFiDNRuaQIKFk6WR5ax,TF8ihNqbCDeOsG68jxMRd1" />
       </Patch>
     </Node>
   </Patch>

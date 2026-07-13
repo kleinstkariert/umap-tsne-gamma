@@ -58,6 +58,49 @@ public sealed class CsvFeatureLoader
     }
 }
 
+/// <summary>Load CSV as raw string cells (Spread of Spread of string).</summary>
+[ProcessNode]
+public sealed class CsvCellLoader
+{
+    CsvTable table = CsvTable.Empty;
+    string error = "";
+
+    public void Update(
+        out Spread<Spread<string>> rows,
+        out Spread<string> header,
+        out int rowCount,
+        out int columnCount,
+        out string loadError,
+        VL.Lib.IO.Path filePath,
+        bool reload,
+        bool hasHeader = true)
+    {
+        if (reload)
+        {
+            var path = filePath.ToString();
+            if (!string.IsNullOrWhiteSpace(path))
+            {
+                try
+                {
+                    table = CsvTable.Load(path, ',', hasHeader);
+                    error = "";
+                }
+                catch (Exception ex)
+                {
+                    table = CsvTable.Empty;
+                    error = ex.Message;
+                }
+            }
+        }
+
+        rows = table.Rows;
+        header = table.Header;
+        rowCount = table.RowCount;
+        columnCount = table.ColumnCount;
+        loadError = error;
+    }
+}
+
 /// <summary>PCA / t-SNE / UMAP reducer. Connect FeatureMatrix from loader (not a flat Spread).</summary>
 [ProcessNode]
 public sealed class DimensionReducer
