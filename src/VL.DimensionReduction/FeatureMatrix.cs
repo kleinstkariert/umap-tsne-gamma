@@ -14,4 +14,19 @@ public sealed class FeatureMatrix
     public bool IsValid => RowCount > 0 && ColumnCount > 0;
 
     public static FeatureMatrix Empty { get; } = new(Array.Empty<float[]>());
+
+    internal FeatureMatrix Clone()
+    {
+        if (!IsValid)
+            return Empty;
+
+        var copy = new float[RowCount][];
+        for (var i = 0; i < RowCount; i++)
+        {
+            copy[i] = new float[ColumnCount];
+            Array.Copy(Data[i], copy[i], ColumnCount);
+        }
+
+        return new FeatureMatrix(copy);
+    }
 }

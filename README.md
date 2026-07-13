@@ -220,7 +220,9 @@ Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default. Empty or 
 | Output Dimensions | 3 | 2, 3, or 4 |
 | Compute | bang | Run embedding |
 
-Outputs: `Positions 2D`, `Positions 3D`, `Positions 4D`, `Colors`, `Compute Error`, `Is Ready`.
+Outputs: `Positions 2D`, `Positions 3D`, `Positions 4D`, `Colors`, `Compute Error`, `Is Computing`, `Is Ready`.
+
+Embedding runs on a **background thread** so the renderer stays responsive. `Is Computing` is true while a job is running; `Is Ready` is false until it finishes (previous positions stay visible during recompute).
 
 ---
 

@@ -39,6 +39,7 @@
             <Pin Id="PinPositions4D" Name="Positions 4D" Kind="OutputPin" />
             <Pin Id="PinColors" Name="Colors" Kind="OutputPin" />
             <Pin Id="PinComputeError" Name="Compute Error" Kind="OutputPin" />
+            <Pin Id="PinIsComputing" Name="Is Computing" Kind="OutputPin" />
             <Pin Id="PinIsReady" Name="Is Ready" Kind="OutputPin" />
             <Pin Id="PinEmbFeatures" Name="Features" Kind="InputPin" />
             <Pin Id="PinMethod" Name="Method" Kind="InputPin" />
@@ -85,7 +86,8 @@
           <Pad Id="PadRowCount" Comment="Row Count" Bounds="120,230,44,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadColumnCount" Comment="Column Count" Bounds="180,230,44,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadComputeError" Comment="Compute Error" Bounds="120,360,320,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="PadIsReady" Comment="Is Ready" Bounds="120,390,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadIsComputing" Comment="Is Computing" Bounds="120,390,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadIsReady" Comment="Is Ready" Bounds="180,390,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadPositions3D" Comment="Positions 3D" Bounds="120,420,108,95" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="POOWzsh50gsMYrazax7G3J" Name="Create" />
@@ -105,6 +107,7 @@
         <Link Id="LnkRowCountOut" Ids="PinRowCount,PadRowCount" />
         <Link Id="LnkColumnCountOut" Ids="PinColumnCount,PadColumnCount" />
         <Link Id="LnkComputeErrorOut" Ids="PinComputeError,PadComputeError" />
+        <Link Id="LnkIsComputingOut" Ids="PinIsComputing,PadIsComputing" />
         <Link Id="LnkIsReadyOut" Ids="PinIsReady,PadIsReady" />
         <Link Id="LnkPositions3DOut" Ids="PinPositions3D,PadPositions3D" />
       </Patch>

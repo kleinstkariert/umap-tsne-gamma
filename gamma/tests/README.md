@@ -24,7 +24,7 @@ After the API simplification, update wiring:
 3. Delete old `Embed2D` / `Embed3D` / `Embed4D` nodes — use `DimensionReducer` only.
 4. Rebuild DLL (`install_gamma.ps1`) and restart Gamma if pins look wrong.
 
-Large CSVs: features auto-pruned to 300 columns; UMAP/t-SNE PCA-preprocess to 50 dims. **Compute can take ~1–2 min** for 3400 rows — watch **Compute Error** for status.
+Large CSVs: features auto-pruned to 300 columns; UMAP/t-SNE PCA-preprocess to 50 dims. **Compute can take ~1–2 min** for 3400 rows — watch **Is Computing** and **Compute Error**.
 
 ## Test patch structure
 

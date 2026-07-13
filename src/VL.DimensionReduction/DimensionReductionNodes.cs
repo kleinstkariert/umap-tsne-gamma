@@ -66,6 +66,9 @@ public sealed class DimensionReducer
     Spread<Color4> colors = Spread.Create<Color4>();
     string error = "";
     bool isReady;
+    bool isComputing;
+    bool prevCompute;
+    Task<ComputeResult>? computeTask;
 
     public void Update(
         out Spread<Vector2> positions2D,
@@ -73,15 +76,89 @@ public sealed class DimensionReducer
         out Spread<Vector4> positions4D,
         out Spread<Color4> colors,
         out string computeError,
+        out bool isComputing,
         out bool isReady,
         FeatureMatrix features,
         EmbeddingMethod method = EmbeddingMethod.UMAP,
         int outputDimensions = 3,
         bool compute = false)
     {
-        if (EmbeddingEngine.TryCompute(
+        if (computeTask is { IsCompleted: true })
+        {
+            try
+            {
+                ApplyResult(computeTask.GetAwaiter().GetResult());
+            }
+            catch (Exception ex)
+            {
+                computeTask = null;
+                this.isComputing = false;
+                this.isReady = false;
+                error = ex.Message;
+            }
+        }
+
+        var bang = compute && !prevCompute;
+        prevCompute = compute;
+
+        if (bang && computeTask is not { IsCompleted: false })
+        {
+            if (!features.IsValid)
+            {
+                error = "No feature matrix. Bang Reload on CsvFeatureLoader first.";
+                this.isReady = false;
+                this.isComputing = false;
+            }
+            else
+            {
+                this.isReady = false;
+                this.isComputing = true;
+                var snapshot = features.Clone();
+                var dims = outputDimensions;
+                computeTask = Task.Run(() => RunCompute(snapshot, method, dims));
+            }
+        }
+
+        if (computeTask is { IsCompleted: false })
+        {
+            this.isComputing = true;
+            this.isReady = false;
+        }
+
+        positions2D = this.positions2D;
+        positions3D = this.positions3D;
+        positions4D = this.positions4D;
+        colors = this.colors;
+        computeError = error;
+        isComputing = this.isComputing;
+        isReady = this.isReady;
+    }
+
+    void ApplyResult(ComputeResult result)
+    {
+        computeTask = null;
+        isComputing = false;
+        error = result.Error;
+
+        if (result.Success)
+        {
+            positions2D = EmbeddingOutputs.Build2D(result.Embedding);
+            positions3D = EmbeddingOutputs.Build3D(result.Embedding);
+            positions4D = EmbeddingOutputs.Build4D(result.Embedding);
+            colors = EmbeddingOutputs.BuildColors(result.Embedding, result.OutputDimensions);
+            isReady = true;
+        }
+        else
+        {
+            isReady = false;
+        }
+    }
+
+    static ComputeResult RunCompute(FeatureMatrix features, EmbeddingMethod method, int outputDimensions)
+    {
+        if (!EmbeddingEngine.TryCompute(
                 out var embedding,
-                out error,
+                out var error,
                 features,
                 method,
                 outputDimensions,
@@ -92,28 +169,13 @@ public sealed class DimensionReducer
                 DefaultMaxIterations,
                 DefaultNeighbors,
                 DefaultMinDist,
-                compute))
+                compute: true))
         {
-            this.positions2D = EmbeddingOutputs.Build2D(embedding);
-            this.positions3D = EmbeddingOutputs.Build3D(embedding);
-            this.positions4D = EmbeddingOutputs.Build4D(embedding);
-            this.colors = EmbeddingOutputs.BuildColors(embedding, outputDimensions);
-            this.isReady = true;
-        }
-        else if (compute)
-        {
-            this.positions2D = Spread.Create<Vector2>();
-            this.positions3D = Spread.Create<Vector3>();
-            this.positions4D = Spread.Create<Vector4>();
-            this.colors = Spread.Create<Color4>();
-            this.isReady = false;
+            return new ComputeResult(false, Array.Empty<float[]>(), error, outputDimensions);
         }
 
-        positions2D = this.positions2D;
-        positions3D = this.positions3D;
-        positions4D = this.positions4D;
-        colors = this.colors;
-        computeError = error;
-        isReady = this.isReady;
+        return new ComputeResult(true, embedding, error, outputDimensions);
     }
+
+    readonly record struct ComputeResult(bool Success, float[][] Embedding, string Error, int OutputDimensions);
 }
