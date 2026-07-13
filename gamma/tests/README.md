@@ -20,7 +20,7 @@ Bang **Reload CSV**, then **Compute**.
 After the API simplification, update wiring:
 
 1. **CsvFeatureLoader** `File Path` expects **IO Path** — remove `ToString` between path pad and loader.
-2. Wire **Features** (FeatureMatrix) from loader to reducer — **not** Row/Column Count, and not a Spread.
+2. Wire **Features** (FeatureMatrix) from loader to reducer — **not** Row/Feature Count, and not a Spread.
 3. Delete old `Embed2D` / `Embed3D` / `Embed4D` nodes — use `DimensionReducer` only.
 4. Rebuild DLL (`install_gamma.ps1`) and restart Gamma if pins look wrong.
 

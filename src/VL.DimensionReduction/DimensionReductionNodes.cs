@@ -1,6 +1,6 @@
 namespace VL.DimensionReduction;
 
-/// <summary>Optional CSV loader with sensible defaults (AutoAll columns, exclude x/y/z/ID).</summary>
+/// <summary>Optional CSV loader: numeric + text-token features from any CSV.</summary>
 [ProcessNode]
 public sealed class CsvFeatureLoader
 {
@@ -10,7 +10,7 @@ public sealed class CsvFeatureLoader
     public void Update(
         out FeatureMatrix features,
         out int rowCount,
-        out int columnCount,
+        out int featureCount,
         out Spread<string> labels,
         out string loadError,
         VL.Lib.IO.Path filePath,
@@ -28,8 +28,8 @@ public sealed class CsvFeatureLoader
                         path,
                         FeatureColumnMode.AutoAll,
                         "",
-                        "x;y;z;ID",
-                        "Name",
+                        "ID",
+                        "ID",
                         ',',
                         hasHeader);
                     error = "";
@@ -44,7 +44,7 @@ public sealed class CsvFeatureLoader
 
         features = new FeatureMatrix(featureSet.Matrix);
         rowCount = featureSet.SampleCount;
-        columnCount = featureSet.FeatureDimensions;
+        featureCount = featureSet.FeatureDimensions;
         labels = featureSet.Labels;
         loadError = error;
     }

@@ -153,7 +153,7 @@ Wire **Positions** to Stride/Fuse for visualization.
 [CsvFeatureLoader]  (optional)
   File Path → IO Path pad
   Reload → bang
-  → Features (FeatureMatrix), Row Count, Column Count
+  → Features (FeatureMatrix), Row Count, Feature Count
 
 [DimensionReducer]
   Features ← FeatureMatrix from loader (one wire — not Spread<float>)
@@ -205,11 +205,19 @@ Use this when a column should not influence the layout (existing positions, URLs
 | Has Header | bool | true | First row is header |
 | Reload | bang | — | Load / reload file |
 
-Outputs: `Features` (**FeatureMatrix**), `Row Count`, `Column Count`, `Labels`, `Load Error`.
+Outputs: `Features` (**FeatureMatrix**), `Row Count`, `Feature Count`, `Labels`, `Load Error`.
 
 Large CSVs use **FeatureMatrix** (object reference) instead of a flat `Spread<float>` wire — Gamma cannot shuttle millions of floats between nodes.
 
-Loader uses **AutoAll** internally and excludes `x;y;z;ID` by default. Empty or unparseable numeric cells are treated as **0**. For UMAP/t-SNE with >50 feature columns, a **PCA pre-pass to 50 dims** runs automatically.
+### How features are built
+
+1. **Every CSV column** is used except **`ID`** (row identifier only — feeds the `Labels` output, not the embedding).
+2. **Numeric columns** (all cells parse as numbers) → one feature per column (`NetWorth`, `Age`, `x`, `y`, `z`, …).
+3. **Text columns** (including `Name`) → split into **tokens**. Each distinct token becomes one feature, named `column:value` (e.g. `name:elon musk`, `industries:technology`). List cells split on `, ; / |` into multiple tokens.
+4. **Pruning** — if tokenization yields more than **300** features (`MaxFeatures` in code), **all numeric features are kept** and the **most frequent** text tokens fill the rest. Rare tokens are dropped (they appear in few rows, so they contribute little). This is **not** left-to-right column order; it is **frequency-ranked** across the whole file.
+5. Empty or unparseable numeric cells → **0**.
+
+For UMAP/t-SNE with >50 feature columns after pruning, a **PCA pre-pass to 50 dims** runs automatically before the non-linear embed.
 
 ## Pins (`DimensionReducer`)
 

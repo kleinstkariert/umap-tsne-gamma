@@ -43,7 +43,7 @@
             <Pin Id="SkI01Dqfc68PVPPV3C86W1" Name="Has Header" Kind="InputPin" />
             <Pin Id="KQ6C1TlD4eNOnlzAulMJD9" Name="Features" Kind="OutputPin" />
             <Pin Id="Ael7lgN9i6RNY4zcXnJhzC" Name="Row Count" Kind="OutputPin" />
-            <Pin Id="F1mcxyswVC1PjQLbWIjmXH" Name="Column Count" Kind="OutputPin" />
+            <Pin Id="F1mcxyswVC1PjQLbWIjmXH" Name="Feature Count" Kind="OutputPin" />
             <Pin Id="KNS3PA7R5UeNj7ITLqBHFA" Name="Labels" Kind="OutputPin" />
             <Pin Id="VlHozUy0dQyLz5eKTt7qp5" Name="Load Error" Kind="OutputPin" />
           </Node>
@@ -75,7 +75,7 @@
           </Pad>
           <Pad Id="AJMLBYXYDLgLp5gPEn2OBn" Comment="Features" Bounds="-157,-465,85,77" ShowValueBox="true" isIOBox="true" />
           <Pad Id="TrXqbYxVQ9eMJSQGsqsMRZ" Comment="Row Count" Bounds="-17,-458,35,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NDd7GCYP9jKObB4qiq4sJU" Comment="Column Count" Bounds="16,-410,35,15" ShowValueBox="true" isIOBox="true" Value="300" />
+          <Pad Id="NDd7GCYP9jKObB4qiq4sJU" Comment="Feature Count" Bounds="16,-410,35,15" ShowValueBox="true" isIOBox="true" Value="300" />
           <Pad Id="E2IiMEYuyUQL0Ydfo7Bedf" Comment="Load Error" Bounds="81,-440,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="VP0ssvp0IEdNXmJBFt1BK7" Comment="Compute Error" Bounds="113,-240,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="C3kDZ8ukGp8NRi6R7fO4Tk" Comment="Colors" Bounds="73,-209,35,95" ShowValueBox="true" isIOBox="true" />

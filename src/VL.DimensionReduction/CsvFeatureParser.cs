@@ -44,6 +44,9 @@ internal static class CsvFeatureParser
 
         var labelIndex = ResolveLabelIndex(headers, labelColumn);
         var excluded = ParseNameSet(excludeColumns);
+        if (labelIndex >= 0)
+            excluded.Add(headers[labelIndex]);
+
         var dataRows = rows.Skip(dataStart).ToArray();
         var columns = ResolveColumns(headers, columnMode, namedColumns, labelIndex, excluded, dataRows);
         if (columns.Count == 0)
@@ -208,7 +211,7 @@ internal static class CsvFeatureParser
     static int ResolveLabelIndex(string[] headers, string labelColumn)
     {
         if (string.IsNullOrWhiteSpace(labelColumn))
-            return FindDefaultLabelIndex(headers);
+            return -1;
 
         for (var i = 0; i < headers.Length; i++)
         {
@@ -216,18 +219,7 @@ internal static class CsvFeatureParser
                 return i;
         }
 
-        throw new InvalidDataException($"Label column '{labelColumn}' not found in CSV header.");
-    }
-
-    static int FindDefaultLabelIndex(string[] headers)
-    {
-        for (var i = 0; i < headers.Length; i++)
-        {
-            if (headers[i].Equals("Name", StringComparison.OrdinalIgnoreCase))
-                return i;
-        }
-
-        return headers.Length > 1 ? 1 : 0;
+        return -1;
     }
 
     static HashSet<string> ParseNameSet(string names)
@@ -245,9 +237,6 @@ internal static class CsvFeatureParser
         var indices = new List<int>();
         for (var i = 0; i < headers.Length; i++)
         {
-            if (i == labelIndex)
-                continue;
-
             if (excluded.Contains(headers[i]))
                 continue;
 

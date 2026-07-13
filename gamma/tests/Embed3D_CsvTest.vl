@@ -22,7 +22,7 @@
             </p:NodeReference>
             <Pin Id="PinFeatures" Name="Features" Kind="OutputPin" />
             <Pin Id="PinRowCount" Name="Row Count" Kind="OutputPin" />
-            <Pin Id="PinColumnCount" Name="Column Count" Kind="OutputPin" />
+            <Pin Id="PinFeatureCount" Name="Feature Count" Kind="OutputPin" />
             <Pin Id="PinLabels" Name="Labels" Kind="OutputPin" />
             <Pin Id="PinLoadError" Name="Load Error" Kind="OutputPin" />
             <Pin Id="PinFilePath" Name="File Path" Kind="InputPin" />
@@ -84,7 +84,7 @@
           </Pad>
           <Pad Id="PadLoadError" Comment="Load Error" Bounds="120,200,320,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadRowCount" Comment="Row Count" Bounds="120,230,44,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="PadColumnCount" Comment="Column Count" Bounds="180,230,44,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PadFeatureCount" Comment="Feature Count" Bounds="180,230,44,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadComputeError" Comment="Compute Error" Bounds="120,360,320,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadIsComputing" Comment="Is Computing" Bounds="120,390,35,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="PadIsReady" Comment="Is Ready" Bounds="180,390,35,15" ShowValueBox="true" isIOBox="true" />
@@ -105,7 +105,7 @@
         <Link Id="LnkCompute" Ids="PadCompute,PinCompute" />
         <Link Id="LnkLoadErrorOut" Ids="PinLoadError,PadLoadError" />
         <Link Id="LnkRowCountOut" Ids="PinRowCount,PadRowCount" />
-        <Link Id="LnkColumnCountOut" Ids="PinColumnCount,PadColumnCount" />
+        <Link Id="LnkFeatureCountOut" Ids="PinFeatureCount,PadFeatureCount" />
         <Link Id="LnkComputeErrorOut" Ids="PinComputeError,PadComputeError" />
         <Link Id="LnkIsComputingOut" Ids="PinIsComputing,PadIsComputing" />
         <Link Id="LnkIsReadyOut" Ids="PinIsReady,PadIsReady" />
