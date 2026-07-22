@@ -206,6 +206,7 @@ Use this when a column should not influence the layout (existing positions, URLs
 | File Path | **Path** | — | CSV file (use IO Path pad, not String) |
 | Has Header | bool | true | First row is header |
 | Max Features | int | 300 | Cap after tokenization; **0 = no limit** |
+| Separator | string | `,` | Field delimiter (first character; use `;` for semicolon CSVs) |
 | Reload | bang | — | Load / reload file |
 
 Outputs: `Features` (**FeatureMatrix**), `Row Count`, `Feature Count`, `Labels`, `Load Error`.
@@ -217,7 +218,7 @@ Large CSVs use **FeatureMatrix** (object reference) instead of a flat `Spread<fl
 1. **Every CSV column** is used except **`ID`** (row identifier only — feeds the `Labels` output, not the embedding).
 2. **Numeric columns** (all cells parse as numbers) → one feature per column (`NetWorth`, `Age`, `x`, `y`, `z`, …).
 3. **Text columns** (including `Name`) → split into **tokens**. Each distinct token becomes one feature, named `column:value` (e.g. `name:elon musk`, `industries:technology`). List cells split on `, ; / |` into multiple tokens.
-4. **Pruning** — if tokenization yields more than **Max Features** (default 300), **all numeric features are kept** and the **most frequent** text tokens fill the rest. Set **Max Features** to **0** for no cap (production loads). Changing Max Features after a load re-parses automatically.
+4. **Pruning** — if tokenization yields more than **Max Features** (default 300), **all numeric features are kept** and the **most frequent** text tokens fill the rest. Set **Max Features** to **0** for no cap (production loads). Changing Max Features or Separator after a load re-parses automatically.
 5. Empty or unparseable numeric cells → **0**.
 
 For UMAP/t-SNE with >50 feature columns after pruning, a **PCA pre-pass to 50 dims** runs automatically before the non-linear embed.

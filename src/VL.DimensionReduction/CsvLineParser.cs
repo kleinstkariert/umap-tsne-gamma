@@ -41,4 +41,12 @@ internal static class CsvLineParser
         cells.Add(current.ToString());
         return cells.ToArray();
     }
+
+    public static char ParseDelimiter(string separator)
+    {
+        if (string.IsNullOrEmpty(separator))
+            return ',';
+
+        return separator[0];
+    }
 }

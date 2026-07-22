@@ -38,17 +38,17 @@ internal static class CsvFeatureParser
         if (dataStart >= rows.Count)
             return FeatureSet.Empty;
 
-        var columnCount = rows[dataStart].Length;
-        var headers = header ?? Enumerable.Range(0, columnCount).Select(i => $"col{i}").ToArray();
-        if (headers.Length != columnCount)
-            throw new InvalidDataException("CSV header column count does not match data rows.");
+        var columnCount = rows.Max(row => row.Length);
+        var headers = header != null
+            ? NormalizeRow(header, columnCount)
+            : Enumerable.Range(0, columnCount).Select(i => $"col{i}").ToArray();
 
         var labelIndex = ResolveLabelIndex(headers, labelColumn);
         var excluded = ParseNameSet(excludeColumns);
         if (labelIndex >= 0)
             excluded.Add(headers[labelIndex]);
 
-        var dataRows = rows.Skip(dataStart).ToArray();
+        var dataRows = rows.Skip(dataStart).Select(row => NormalizeRow(row, columnCount)).ToArray();
         var columns = ResolveColumns(headers, columnMode, namedColumns, labelIndex, excluded, dataRows);
         if (columns.Count == 0)
             throw new InvalidDataException("No feature columns selected from CSV.");

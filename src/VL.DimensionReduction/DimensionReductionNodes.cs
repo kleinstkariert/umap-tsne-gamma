@@ -8,6 +8,7 @@ public sealed class CsvFeatureLoader
     string error = "";
     string loadedPath = "";
     int appliedMaxFeatures = -1;
+    char appliedDelimiter = '\0';
 
     public void Update(
         out FeatureMatrix features,
@@ -18,11 +19,15 @@ public sealed class CsvFeatureLoader
         VL.Lib.IO.Path filePath,
         bool reload,
         bool hasHeader = true,
-        int maxFeatures = FeatureMath.DefaultMaxFeatures)
+        int maxFeatures = FeatureMath.DefaultMaxFeatures,
+        string separator = ",")
     {
         var path = filePath.ToString();
+        var delimiter = CsvLineParser.ParseDelimiter(separator);
         var shouldLoad = !string.IsNullOrWhiteSpace(path)
-            && (reload || (path == loadedPath && maxFeatures != appliedMaxFeatures && appliedMaxFeatures >= 0));
+            && (reload
+                || (path == loadedPath && maxFeatures != appliedMaxFeatures && appliedMaxFeatures >= 0)
+                || (path == loadedPath && delimiter != appliedDelimiter && appliedDelimiter != '\0'));
 
         if (shouldLoad)
         {
@@ -34,12 +39,13 @@ public sealed class CsvFeatureLoader
                     "",
                     "ID",
                     "ID",
-                    ',',
+                    delimiter,
                     hasHeader,
                     maxFeatures);
                 error = "";
                 loadedPath = path;
                 appliedMaxFeatures = maxFeatures;
+                appliedDelimiter = delimiter;
             }
             catch (Exception ex)
             {
@@ -47,6 +53,7 @@ public sealed class CsvFeatureLoader
                 error = ex.Message;
                 loadedPath = "";
                 appliedMaxFeatures = -1;
+                appliedDelimiter = '\0';
             }
         }
 
@@ -79,7 +86,7 @@ public sealed class CsvCellLoader
         string separator = ",")
     {
         var path = filePath.ToString();
-        var delimiter = ParseDelimiter(separator);
+        var delimiter = CsvLineParser.ParseDelimiter(separator);
         var shouldLoad = !string.IsNullOrWhiteSpace(path)
             && (reload || (path == loadedPath && delimiter != appliedDelimiter && appliedDelimiter != '\0'));
 
@@ -106,14 +113,6 @@ public sealed class CsvCellLoader
         rowCount = table.RowCount;
         columnCount = table.ColumnCount;
         loadError = error;
-    }
-
-    static char ParseDelimiter(string separator)
-    {
-        if (string.IsNullOrEmpty(separator))
-            return ',';
-
-        return separator[0];
     }
 }
 
