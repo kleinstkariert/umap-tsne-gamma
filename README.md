@@ -18,6 +18,10 @@ Optional helper: **`CsvFeatureLoader`** — CSV → feature matrix for embedding
 
 Optional helper: **`CsvCellLoader`** — CSV → `Spread<Spread<string>>` raw cells.
 
+Optional helper: **`ClusterExpand`** — post-embed cluster inflate (real-time **Spread** slider; row order preserved; Cluster Ids use `-1` for none).
+
+Optional helper: **`PointCloudPick`** — camera+mouse ray pick → Hit Index for metadata overlays.
+
 ---
 
 ## Before you run any script — open the repo root
@@ -250,6 +254,36 @@ State is cached in the node until **Reload** (same role as a **Cache** region). 
 Outputs: `Positions 2D`, `Positions 3D`, `Positions 4D`, `Colors`, `Compute Error`, `Is Computing`, `Is Ready`.
 
 Embedding runs on a **background thread** so the renderer stays responsive. `Is Computing` is true while a job is running; `Is Ready` is false until it finishes (previous positions stay visible during recompute).
+
+## Pins (`ClusterExpand`)
+
+Post-process after `DimensionReducer` — does **not** recompute t-SNE/UMAP. Wire expanded positions to viz / n-body; keep Colors / Labels / sizes from the original index.
+
+| Pin | Default | Meaning |
+|-----|---------|---------|
+| Input Positions | — | `Positions 3D` from reducer |
+| Spread | 1.5 | `1` = unchanged; `>1` opens dense clusters from their centroids |
+| Grid Resolution | 16 | Occupancy grid per axis (like NBody cluster cells) |
+| Min Count | 8 | Cells with fewer points stay unexpanded |
+| Normalize Output | true | Re-fit to 0–1 after expand |
+
+Outputs: `Positions` (same count/order), `Cluster Ids` (`-1` = sparse/unclustered, `0..N-1` = dense clusters), `Cluster Count`.
+
+## Pins (`PointCloudPick`)
+
+Ray-pick nearest point for overlays / metadata. Use the **same ViewProjection** matrix as the SceneWindow camera.
+
+| Pin | Default | Meaning |
+|-----|---------|---------|
+| Positions | — | World (or camera-matched) point positions |
+| View Projection | — | Camera ViewProjection matrix |
+| Mouse | — | Normalized 0–1 (screen / SceneWindow style, Y down) |
+| Pick Radius | 0.03 | Max distance from ray to point (in position units; ~0.03 for 0–1 embeds) |
+| Enabled | true | Set false to skip / clear hit |
+
+Outputs: `Hit Index` (`-1` = miss), `Hit Position`, `Hit Distance`, `Hit`.
+
+Index matches CSV / Labels / Colors row order.
 
 ---
 
